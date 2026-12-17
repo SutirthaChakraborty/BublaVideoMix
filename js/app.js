@@ -16,6 +16,8 @@ import { initCursor }         from './modules/cursor.js';
 import { LanguageManager }    from './modules/language.js';
 import { initRouter }           from './router.js';
 import { initPersonalization }  from './modules/personalization.js';
+import { initFrameBuilder }     from './modules/frame-builder.js';
+import { initShare }            from './modules/share.js';
 
 // Start preloader immediately
 initPreloader();
@@ -36,6 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initFloatingButtons();
   initCursor();
   initPersonalization();
+  initShare();
+  initFrameBuilder();
 
   console.log('%c📸 Photo Square — Website loaded', 'color:#c9a84c; font-weight:bold; font-size:14px;');
 

@@ -6,7 +6,8 @@ export function initPreloader() {
   const loader = document.querySelector('.preloader');
   if (!loader) return;
 
-  const minTime = 1800;
+  // Short brand flash only — don't block first paint on slow mobile networks
+  const minTime = 700;
   const start = Date.now();
 
   function hide() {
@@ -15,11 +16,15 @@ export function initPreloader() {
     setTimeout(() => loader.classList.add('hidden'), wait);
   }
 
-  if (document.readyState === 'complete') {
-    hide();
+  let done = false;
+  const once = () => { if (!done) { done = true; hide(); } };
+
+  // DOM ready is enough: images below the fold load lazily
+  if (document.readyState !== 'loading') {
+    once();
   } else {
-    window.addEventListener('load', hide);
+    document.addEventListener('DOMContentLoaded', once);
     // Failsafe
-    setTimeout(hide, 5000);
+    setTimeout(once, 2500);
   }
 }

@@ -156,3 +156,36 @@
   animation: shimmer 2s linear infinite;
 }
 .animate-shake { animation: shake 0.5s ease-in-out; }
+
+/* ── Reduced motion: honour the OS setting ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  /* Scroll-reveal content is shown immediately */
+  [data-animate],
+  [data-animate].animated {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  /* Decorative loops off entirely */
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-shimmer,
+  .hero__video-bg img,
+  .hero__scroll-dot,
+  .floating-cta__btn { animation: none !important; }
+}

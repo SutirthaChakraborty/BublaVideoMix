@@ -87,10 +87,13 @@ export function initPersonalization() {
   const occasion = getCurrentOccasion();
   const greeting = getTimeGreeting();
 
-  if (occasion) {
+  let alreadyDismissed = false;
+  try { alreadyDismissed = !!occasion && sessionStorage.getItem('ps_banner_dismissed') === occasion.label; } catch(e) {}
+
+  if (occasion && !alreadyDismissed) {
     const banner = document.createElement('div');
     banner.id = 'occasion-banner';
-    banner.setAttribute('role', 'banner');
+    banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', `${occasion.label} offer`);
 
     const upcomingText = occasion.upcoming
@@ -100,7 +103,7 @@ export function initPersonalization() {
     banner.innerHTML = `
       <div class="ob-inner">
         ${upcomingText}
-        <span class="ob-emoji">${occasion.emoji}</span>
+        <span class="ob-emoji" aria-hidden="true">${occasion.emoji}</span>
         <span class="ob-text">
           <strong>${occasion.label} at Photo Square:</strong>
           ${occasion.cta}
@@ -108,28 +111,59 @@ export function initPersonalization() {
         <a href="#contact" class="ob-btn">
           Book Now →
         </a>
-        <button class="ob-close" aria-label="Dismiss banner">✕</button>
+        <button type="button" class="ob-close" aria-label="Dismiss banner">✕</button>
       </div>
     `;
 
     banner.style.setProperty('--ob-accent', occasion.color);
     document.body.prepend(banner);
 
+    /* Keep the fixed nav directly below the banner while it is visible.
+       --ob-offset = visible banner height (0 once scrolled past / dismissed). */
+    const root = document.documentElement;
+    let ticking = false;
+    let lastOffset = -1;
+    const syncOffset = () => {
+      ticking = false;
+      const h = banner.isConnected ? banner.offsetHeight : 0;
+      const offset = Math.max(0, Math.round(h - window.scrollY));
+      if (offset !== lastOffset) {
+        lastOffset = offset;
+        root.style.setProperty('--ob-offset', `${offset}px`);
+      }
+    };
+    const requestSync = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(syncOffset); }
+    };
+    syncOffset();
+    window.addEventListener('scroll', requestSync, { passive: true });
+    window.addEventListener('resize', requestSync, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(requestSync).observe(banner);
+
     banner.querySelector('.ob-close').addEventListener('click', () => {
-      banner.style.opacity = '0';
-      banner.style.transform = 'translateY(-100%)';
-      setTimeout(() => banner.remove(), 350);
       try { sessionStorage.setItem('ps_banner_dismissed', occasion.label); } catch(e) {}
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cleanup = () => {
+        banner.remove();
+        window.removeEventListener('scroll', requestSync);
+        window.removeEventListener('resize', requestSync);
+        root.style.setProperty('--ob-offset', '0px');
+        root.classList.remove('ob-anim');
+      };
+      if (reduce) { cleanup(); return; }
+      // Collapse height so the page and the nav slide up smoothly
+      banner.style.height = `${banner.offsetHeight}px`;
+      root.classList.add('ob-anim');
+      void banner.offsetHeight; // force reflow before transition
+      banner.classList.add('is-closing');
+      root.style.setProperty('--ob-offset', '0px');
+      lastOffset = 0;
+      setTimeout(cleanup, 320);
     });
 
-    // Dismiss if already seen this session
-    try {
-      if (sessionStorage.getItem('ps_banner_dismissed') === occasion.label) {
-        banner.style.display = 'none';
-      }
-    } catch(e) {}
-
     // Update JSON-LD with SpecialAnnouncement
+    _injectSpecialAnnouncementSchema(occasion);
+  } else if (occasion) {
     _injectSpecialAnnouncementSchema(occasion);
   }
 
@@ -190,22 +224,45 @@ export function initPersonalization() {
 
   /* ── Blog link injection into service cards ──────────────── */
   const BLOG_LINKS = {
-    'Photo Printing':    { href: 'blog/photo-printing-maynaguri.html',                     text: 'Printing Guide →' },
-    'Photo Restoration': { href: 'blog/photo-restoration-old-photo-repair.html',            text: 'Restoration Tips →' },
-    'Videography':       { href: 'blog/wedding-videography-maynaguri-jalpaiguri.html',      text: 'Wedding Video Guide →' },
-    'Passport Photos':   { href: 'blog/passport-photo-maynaguri.html',                      text: 'Passport Photo Guide →' },
-    'Custom Printing':   { href: 'blog/photo-frame-lamination-custom-gifts-maynaguri.html', text: 'Gift Ideas →' },
-    'Lamination':        { href: 'blog/photo-frame-lamination-custom-gifts-maynaguri.html', text: 'Lamination Guide →' },
-    'Photo Editing':     { href: 'blog/hd-video-editing-maynaguri.html',                    text: 'Editing Services →' },
-    'Video Editing':     { href: 'blog/hd-video-editing-maynaguri.html',                    text: 'Video Editing Guide →' },
+    'Photo Printing':          { href: 'blog/photo-printing-maynaguri.html',                     text: 'Printing Guide →' },
+    'Photo Restoration':       { href: 'blog/photo-restoration-old-photo-repair.html',            text: 'Restoration Tips →' },
+    'Videography':             { href: 'blog/wedding-videography-maynaguri-jalpaiguri.html',      text: 'Wedding Video Guide →' },
+    'Passport Photos':         { href: 'blog/passport-photo-maynaguri.html',                      text: 'Passport Photo Guide →' },
+    'Custom Printing':         { href: 'blog/photo-frame-lamination-custom-gifts-maynaguri.html', text: 'Gift Ideas →' },
+    'Lamination':              { href: 'blog/photo-frame-lamination-custom-gifts-maynaguri.html', text: 'Lamination Guide →' },
+    'Photo Editing':           { href: 'blog/hd-video-editing-maynaguri.html',                    text: 'Editing Services →' },
+    'Video Editing':           { href: 'blog/hd-video-editing-maynaguri.html',                    text: 'Video Editing Guide →' },
+    'Photo Frames & Collages': { href: 'blog/custom-photo-frames-delivery-india.html',            text: 'Frame Designs →' },
   };
+
+  // Titles may be translated (data-i18n) before this runs, so match on the
+  // i18n key first, then on a normalised English title.
+  const I18N_TITLE_KEYS = {
+    'services.printing.title':       'Photo Printing',
+    'services.restoration.title':    'Photo Restoration',
+    'services.videography.title':    'Videography',
+    'services.passport.title':       'Passport Photos',
+    'services.custom_printing.title':'Custom Printing',
+    'services.lamination.title':     'Lamination',
+    'services.photo_editing.title':  'Photo Editing',
+    'services.video_editing.title':  'Video Editing',
+  };
+  const normTitle = t => t.toLowerCase().replace(/&amp;|\band\b/g, '&').replace(/\s+/g, ' ').trim();
+  const BLOG_BY_NORM = Object.fromEntries(Object.entries(BLOG_LINKS).map(([k, v]) => [normTitle(k), [k, v]]));
+
+  function findBlog(titleEl) {
+    const key = titleEl.getAttribute('data-i18n');
+    if (key && I18N_TITLE_KEYS[key]) return [I18N_TITLE_KEYS[key], BLOG_LINKS[I18N_TITLE_KEYS[key]]];
+    if (key && /frame|collage/i.test(key)) return ['Photo Frames & Collages', BLOG_LINKS['Photo Frames & Collages']];
+    return BLOG_BY_NORM[normTitle(titleEl.textContent)] || null;
+  }
 
   document.querySelectorAll('.service-card').forEach(card => {
     const titleEl = card.querySelector('.service-card__title');
-    if (!titleEl) return;
-    const titleText = titleEl.textContent.trim();
-    const blog = BLOG_LINKS[titleText];
-    if (blog) {
+    if (!titleEl || card.querySelector('.service-card__blog-link')) return;
+    const match = findBlog(titleEl);
+    if (match) {
+      const [titleText, blog] = match;
       const a = document.createElement('a');
       a.href = blog.href;
       a.className = 'service-card__blog-link';
@@ -217,8 +274,9 @@ export function initPersonalization() {
 
   /* ── Inject "Gift Ideas" section before contact ──────────── */
   function _injectGiftIdeasSection(activeOccasion) {
-    const contactSection = document.getElementById('contact');
-    if (!contactSection) return;
+    // Place before the service-areas section (falls back to #contact)
+    const anchorSection = document.getElementById('areas') || document.getElementById('contact');
+    if (!anchorSection) return;
 
     const gifts = [
       { emoji: '🎂', title: 'Birthday Gifts',      desc: 'Personalised photo mugs, cushions and framed prints — the perfect surprise for any birthday.',       cta: 'Birthday Gift Ideas', service: 'Custom Printing', highlight: false },
@@ -266,7 +324,7 @@ export function initPersonalization() {
       </div>
     `;
 
-    contactSection.parentNode.insertBefore(section, contactSection);
+    anchorSection.parentNode.insertBefore(section, anchorSection);
   }
 
   /* ── Dynamic page title for occasion ────────────────────── */

@@ -1256,7 +1256,6 @@ The Bubla AI Portal is a **separate page** (`portal.html`) with its own login sy
 ```javascript
 const VALID_CREDENTIALS = {
   id: 'bubla',
-  password: 'bublabubla'
 };
 ```
 
@@ -1622,7 +1621,6 @@ Add structured data for Local Business:
 - [x] Verify all WhatsApp/Call/Maps links work correctly
 - [x] Check Google Maps embed loads properly
 - [x] Test contact form submission flow
-- [x] Verify Bubla Portal login works (ID: bubla, Password: bublabubla)
 - [x] Test all AI tool buttons in portal (even if API is placeholder)
 - [x] Run Lighthouse audit (target 90+ on all categories)
 - [x] Run PageSpeed Insights

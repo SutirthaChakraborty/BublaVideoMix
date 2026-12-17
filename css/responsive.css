@@ -25,8 +25,7 @@
   .hero__cta-group { flex-direction: column; align-items: center; }
   .hero__cta-group .btn { width: 100%; max-width: 300px; }
 
-  .services__grid { grid-template-columns: repeat(2, 1fr); }
-  .video__grid    { grid-template-columns: repeat(2, 1fr); }
+  /* .services__grid / .video__grid breakpoints live in their section CSS */
 
   .footer__grid { grid-template-columns: 1fr; gap: var(--space-xl); }
 
@@ -34,8 +33,6 @@
 }
 
 @media (max-width: 480px) {
-  .services__grid { grid-template-columns: 1fr; }
-
   .section-header__title { font-size: var(--text-2xl); }
 
   .hero__badge { font-size: var(--text-xs); }

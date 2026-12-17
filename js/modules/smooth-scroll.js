@@ -3,21 +3,29 @@
    ============================================================ */
 
 export function initSmoothScroll() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menuToggle = document.querySelector('.nav__menu-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  function setMenu(open) {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {
       const href = link.getAttribute('href');
       if (href === '#') return;
-      const target = document.querySelector(href);
+      let target = null;
+      try { target = document.querySelector(href); } catch (err) { return; }
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        // Close mobile menu
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const menuToggle = document.querySelector('.nav__menu-toggle');
-        if (mobileMenu) mobileMenu.classList.remove('open');
-        if (menuToggle) menuToggle.classList.remove('open');
-        document.body.style.overflow = '';
+        setMenu(false);
+        target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        if (history.replaceState) history.replaceState(null, '', href);
       }
     });
   });
@@ -26,42 +34,53 @@ export function initSmoothScroll() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
 
-  let lastScrollY = 0;
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const links = new Map(sections.map(s => [s, document.querySelector(`.nav__link[href="#${s.id}"]`)]));
 
-  function onScroll() {
+  function update() {
+    ticking = false;
     const scrollY = window.scrollY;
+    const menuOpen = mobileMenu && mobileMenu.classList.contains('open');
 
-    if (scrollY > 100) nav.classList.add('nav--solid');
-    else nav.classList.remove('nav--solid');
+    nav.classList.toggle('nav--solid', scrollY > 100);
 
-    if (scrollY > lastScrollY + 10 && scrollY > 400) nav.classList.add('nav--hidden');
+    if (menuOpen) nav.classList.remove('nav--hidden');
+    else if (scrollY > lastScrollY + 10 && scrollY > 400) nav.classList.add('nav--hidden');
     else if (scrollY < lastScrollY - 5) nav.classList.remove('nav--hidden');
 
     lastScrollY = scrollY;
 
     // Active link
-    const sections = document.querySelectorAll('section[id]');
     sections.forEach(section => {
+      const link = links.get(section);
+      if (!link) return;
       const rect = section.getBoundingClientRect();
-      const link = document.querySelector(`.nav__link[href="#${section.id}"]`);
-      if (link) {
-        if (rect.top <= 120 && rect.bottom > 120) link.classList.add('active');
-        else link.classList.remove('active');
-      }
+      link.classList.toggle('active', rect.top <= 120 && rect.bottom > 120);
     });
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 
   // Hamburger
-  const menuToggle = document.querySelector('.nav__menu-toggle');
-  const mobileMenu = document.querySelector('.mobile-menu');
-
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = menuToggle.classList.toggle('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      setMenu(!mobileMenu.classList.contains('open'));
+    });
+
+    // Close on Escape and when resizing up to desktop
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1181px)').addEventListener?.('change', e => {
+      if (e.matches) setMenu(false);
     });
   }
 }

@@ -4,7 +4,9 @@
 
 export class LanguageManager {
   constructor() {
-    this.current = localStorage.getItem('ps-lang') || 'en';
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    if (urlLang === 'bn' || urlLang === 'en') { try { localStorage.setItem('ps-lang', urlLang); } catch {} }
+    this.current = (urlLang === 'bn' || urlLang === 'en') ? urlLang : (localStorage.getItem('ps-lang') || 'en');
     this.translations = {};
     // Build lang base URL — try multiple strategies
     try {
@@ -31,7 +33,7 @@ export class LanguageManager {
     document.documentElement.setAttribute('lang', this.current);
     document.documentElement.setAttribute('dir', 'ltr');
     // Update toggle button text to match current language
-    document.querySelectorAll('.nav__lang-toggle, .portal-login__lang-toggle, .lang-toggle-btn').forEach(btn => {
+    document.querySelectorAll('.nav__lang-toggle, .lang-toggle-btn').forEach(btn => {
       btn.textContent = this.current === 'en' ? 'EN | বাং' : 'বাং | EN';
     });
   }
@@ -91,7 +93,7 @@ export class LanguageManager {
     document.documentElement.setAttribute('dir', 'ltr');
 
     // Update toggle buttons
-    document.querySelectorAll('.nav__lang-toggle, .portal-login__lang-toggle, .lang-toggle-btn').forEach(btn => {
+    document.querySelectorAll('.nav__lang-toggle, .lang-toggle-btn').forEach(btn => {
       btn.textContent = lang === 'en' ? 'EN | বাং' : 'বাং | EN';
     });
 

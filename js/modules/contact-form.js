@@ -16,9 +16,11 @@ export function initContactForm() {
     const phone   = form.querySelector('#phone').value.trim();
     const service = form.querySelector('#service').value;
     const message = form.querySelector('#message').value.trim();
+    const cityEl  = form.querySelector('#city');
+    const city    = cityEl ? cityEl.value.trim() : '';
 
     const text = encodeURIComponent(
-      `Hi Photo Square! 📸\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\n${message ? 'Message: ' + message : ''}`
+      `Hi Photo Square! 📸\n\nName: ${name}\nPhone: ${phone}\n${city ? 'City / PIN: ' + city + '\n' : ''}Service: ${service}\n${message ? 'Message: ' + message : ''}`
     );
     window.open(`https://wa.me/919832008268?text=${text}`, '_blank');
 

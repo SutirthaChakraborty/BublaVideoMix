@@ -14,7 +14,9 @@
   animation: scrollTestimonials 30s linear infinite;
 }
 
-.testimonials__track:hover { animation-play-state: paused; }
+.testimonials__track:hover,
+.testimonials__track:focus-within,
+.testimonials__track:active { animation-play-state: paused; }
 
 @keyframes scrollTestimonials {
   from { transform: translateX(0); }
@@ -100,5 +102,22 @@
 }
 
 @media (max-width: 768px) {
-  .testimonial-card { width: calc(100vw - 4rem); }
+  .testimonial-card { width: min(380px, calc(100vw - 4rem)); padding: var(--space-lg); }
+  .testimonials__track { animation-duration: 45s; }
+}
+
+/* Reduced motion: no auto-scroll, swipeable row instead */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__carousel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+  }
+  .testimonials__track {
+    animation: none !important;
+    width: max-content;
+    padding: 0 5vw;
+  }
+  .testimonial-card { scroll-snap-align: center; }
 }

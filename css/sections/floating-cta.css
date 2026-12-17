@@ -66,43 +66,117 @@
   50% { box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 12px rgba(37,211,102,0.3); }
 }
 
+/* Inline SVG icons */
+.floating-cta__btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--white);
+}
+.floating-cta__btn--maps svg { width: 20px; height: 20px; }
+
+.floating-cta__btn--maps {
+  width: 44px;
+  height: 44px;
+}
+
+.floating-cta__btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.floating-cta__btn:focus-visible span { opacity: 1; }
+
 /* Mobile bottom bar */
 .mobile-bottom-bar {
   display: none;
   position: fixed;
   bottom: 0; left: 0; right: 0;
   z-index: var(--z-floating);
-  background: var(--white);
+  align-items: stretch;
+  gap: var(--space-xs);
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
-  height: 60px;
+  border-top: 1px solid var(--gray-100);
+  min-height: 60px;
+  justify-content: space-around;
+  padding: 0 var(--space-sm) env(safe-area-inset-bottom);
+  transform: translateY(0);
+  transition: transform var(--duration-normal) var(--ease-out-expo);
 }
 
 .mobile-bottom-bar a {
   flex: 1;
+  min-width: 0;
+  min-height: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  font-size: 10px;
+  gap: 3px;
+  font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--gray-500);
+  color: var(--royal-blue);
   padding: 6px 0;
-  transition: color var(--duration-fast) ease;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-bottom-bar a span.icon { font-size: 20px; }
-.mobile-bottom-bar a:hover { color: var(--royal-blue); }
-.mobile-bottom-bar a.whatsapp { color: #25D366; }
-.mobile-bottom-bar a.whatsapp:hover { color: #1da851; }
+.mobile-bottom-bar a svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
 
-/* On mobile, hide floating buttons (use bottom bar instead) */
+.mobile-bottom-bar a span.icon { font-size: 20px; line-height: 1; }
+.mobile-bottom-bar a span.icon svg { display: block; }
+.mobile-bottom-bar a:hover,
+.mobile-bottom-bar a:active { color: var(--gold-dark); }
+
+/* WhatsApp = primary action: raised green pill in the centre */
+.mobile-bottom-bar a.whatsapp {
+  flex: 1.35;
+  max-width: 240px;
+  flex-direction: row;
+  gap: 8px;
+  align-self: center;
+  min-height: 48px;
+  margin-top: -14px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-full);
+  background: #25D366;
+  color: var(--white);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 18px rgba(37,211,102,0.45), 0 0 0 4px var(--white);
+}
+.mobile-bottom-bar a.whatsapp svg { width: 22px; height: 22px; color: var(--white); }
+.mobile-bottom-bar a.whatsapp:hover,
+.mobile-bottom-bar a.whatsapp:active { color: var(--white); background: #1ebe5a; }
+.mobile-bottom-bar a.whatsapp:active { transform: scale(0.97); }
+
+.mobile-bottom-bar a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+.mobile-bottom-bar a.whatsapp:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--radius-full);
+}
+
+/* On tablets/phones, swap floating buttons for the bottom bar */
 @media (max-width: 768px) {
   .floating-cta { display: none; }
   .mobile-bottom-bar { display: flex; }
-  /* Push page content up so the fixed bar doesn't cover the footer */
-  footer { padding-bottom: 68px; }
+  .mobile-bottom-bar.is-hidden { transform: translateY(calc(100% + 16px)); }
+  /* Keep the footer and last section clear of the fixed bar */
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 340px) {
+  .mobile-bottom-bar a.whatsapp { flex: 1.2; padding: 0 var(--space-sm); font-size: 11.5px; gap: 6px; }
 }

@@ -9,7 +9,6 @@ Last update: 2026/03/09
 Language: English, Bengali (বাংলা)
 Standards: HTML5, CSS3, ES Modules
 Software: VS Code, GitHub Pages
-Components: Gemini 2.0 Flash (AI photo editing)
 
 /* BUSINESS */
 Name: Photo Square (ফটো স্কয়ার)

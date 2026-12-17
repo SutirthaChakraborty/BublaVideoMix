@@ -5,18 +5,28 @@
     "portfolio": "Portfolio",
     "videos": "Videos",
     "testimonials": "Testimonials",
-    "contact": "Contact"
+    "contact": "Contact",
+    "frames": "Frames",
+    "faq": "FAQ",
+    "cta": "Call Now",
+    "create": "Design Yours"
   },
   "hero": {
     "badge": "EST. MAYNAGURI — NORTH BENGAL",
     "title": "Photo Square",
     "tagline": "Where Moments Become Masterpieces",
     "cta_primary": "Explore Our Work",
-    "cta_secondary": "Book a Session"
+    "cta_secondary": "Book a Session",
+    "h1_sub": "Custom Photo Frames, Prints & Wedding Films",
+    "usp_rating": "5.0 on Google · 17 reviews",
+    "usp_sameday": "Same-day prints in Maynaguri",
+    "usp_india": "Courier delivery across India",
+    "cta_whatsapp": "Order on WhatsApp",
+    "cta_call": "Call 98320 08268"
   },
   "services": {
     "section_title": "Our Services",
-    "section_subtitle": "Crafting visual excellence for every occasion",
+    "section_subtitle": "Everything we do to keep your memories safe, beautiful and close to you",
     "learn_more": "Learn More",
     "printing": {
       "title": "Photo Printing",
@@ -49,17 +59,26 @@
     "video_editing": {
       "title": "Video Editing",
       "desc": "Polish your videos with cuts, transitions, effects, and music."
+    },
+    "frames": {
+      "title": "Photo Frames & Collages",
+      "desc": "Custom single-photo and collage frames with names, dates and Bengali or English text."
     }
   },
   "portfolio": {
     "section_title": "Our Portfolio",
-    "section_subtitle": "A glimpse into our finest work",
+    "section_subtitle": "Real frames for real families — made with care in our Maynaguri studio",
     "filter_all": "All",
     "filter_printing": "Printing",
     "filter_restoration": "Restoration",
     "filter_videography": "Videography",
     "filter_custom": "Custom",
-    "filter_lamination": "Lamination"
+    "filter_lamination": "Lamination",
+    "filter_frames": "Frames",
+    "filter_collage": "Collages",
+    "filter_gifts": "Gifts",
+    "filter_studio": "Our Studio",
+    "show_more": "Show all photos"
   },
   "video_showcase": {
     "section_title": "Video Showcase",
@@ -67,7 +86,9 @@
   },
   "testimonials": {
     "section_title": "What Our Customers Say",
-    "section_subtitle": "Real stories from real people"
+    "section_subtitle": "Real stories from real people",
+    "google_cta": "Read all reviews on Google",
+    "review_cta": "Write a review"
   },
   "contact": {
     "section_title": "Get In Touch",
@@ -78,64 +99,90 @@
     "message": "Your Message",
     "submit": "Send via WhatsApp",
     "address": "Old Market, Maynaguri, West Bengal 735224",
-    "hours": "Open · Closes 10 PM"
+    "hours": "Open daily · 9 AM – 10 PM",
+    "city": "Your City / PIN Code",
+    "wa_note": "Your message opens in WhatsApp — we usually reply quickly during shop hours."
   },
   "footer": {
-    "copyright": "© 2025 Photo Square. All Rights Reserved.",
+    "copyright": "© 2026 Photo Square. All Rights Reserved.",
     "tagline": "Maynaguri's Premier Photography Studio"
   },
-  "portal": {
-    "login_title": "Bubla AI Portal",
-    "login_sub": "Photo Enhancement Tools",
-    "id_label": "Login ID",
-    "password_label": "Password",
-    "login_btn": "Enter Portal",
-    "dashboard_title": "What would you like to do?",
-    "upload_btn": "Upload Photo",
-    "choose_step": "Choose Tools",
-    "preview_step": "Preview Result",
-    "download_step": "Download",
-    "tools": {
-      "remove_bg": "Remove BG",
-      "restore": "Restore Photo",
-      "enhance": "Enhance Quality",
-      "cinematic": "Cinematic Portrait",
-      "colorize": "Colorize B&W",
-      "super_res": "Super Resolution",
-      "face_enhance": "Face Enhancement",
-      "skin_retouch": "Skin Retouch",
-      "lighting": "Lighting Fix",
-      "artistic": "Artistic Portrait"
-    },
-    "generate_prompt": "Generate AI Prompt",
-    "processing": "Processing your photo...",
-    "result_ready": "Your photo is ready!",
-    "download": "Download Result",
-    "try_again": "Try Again",
-    "new_photo": "New Photo",
-    "login_error": "Invalid ID or password. Try again.",
-    "language_label": "Language:",
-    "back_to_site": "Back to Website",
-    "logout": "Logout",
-    "upload_first": "Upload a photo first",
-    "process": "Process Photo",
-    "generated_prompt_label": "Generated Prompt",
-    "change_photo": "Change Photo",
-    "copy": "Copy",
-    "custom_text_label": "Additional Instructions",
-    "custom_text_placeholder": "e.g. Make the background white, add warm lighting, keep the face sharp...",
-    "face_preserve_label": "Preserve Faces",
-    "face_preserve_desc": "Keep all faces & people exactly as in original",
-    "negative_prompt_label": "Negative Prompt",
-    "negative_prompt_placeholder": "e.g. blur, noise, distorted face, extra fingers, watermark...",
-    "api_settings": "API Key",
-    "api_settings_title": "Gemini API Settings",
-    "api_settings_desc": "A default API key is pre-configured. You can replace it with your own key from Google AI Studio.",
-    "api_key_label": "Gemini API Key",
-    "api_model_label": "Model:",
-    "get_api_key": "Get a free API key ↗",
-    "api_docs": "Gemini Docs ↗",
-    "api_key_reset": "Reset to Default",
-    "api_key_save": "Save Key"
+  "frames": {
+    "overline": "Bestsellers",
+    "title": "Signature Photo Frames",
+    "subtitle": "Designed with your photos, names and dates in our Maynaguri studio — pick up from our shop or get it couriered anywhere in India.",
+    "f1_tag": "Wedding · Reception",
+    "f1_title": "Classic Wedding Portrait Frame",
+    "f1_desc": "Rich dark-wood moulding, an ivory mount and a fine gold inner border — a timeless way to display your wedding or reception photo.",
+    "f2_tag": "Bengali Wedding Collage",
+    "f2_title": "Shubho Bibaho Collage Frame",
+    "f2_desc": "Your wedding photo at the centre, four favourite memories around it, a শুভ বিবাহ title and your wedding date — in a silver-finish frame with a gold border.",
+    "order": "Order this design",
+    "call": "Call",
+    "sizes_label": "Popular sizes",
+    "sizes_custom": "Any custom size",
+    "sizes_cta": "Ask today's price on WhatsApp",
+    "occasions_label": "Perfect for"
+  },
+  "order": {
+    "overline": "Order From Anywhere",
+    "title": "Your Frame in 4 Easy Steps",
+    "subtitle": "Live outside Maynaguri? No problem — we work over WhatsApp and courier across India.",
+    "s1_title": "Send your photos",
+    "s1_desc": "WhatsApp your photos, the size you want, and any names, dates or text. For old prints, a clear phone photo is enough.",
+    "s2_title": "We design it",
+    "s2_desc": "Our designers prepare your layout and send you a preview on WhatsApp.",
+    "s3_title": "Approve & pay",
+    "s3_desc": "Ask for changes until you love it, then pay by UPI, bank transfer or cash at the shop.",
+    "s4_title": "Pick up or delivery",
+    "s4_desc": "Collect it from our Old Market shop, or we pack it carefully and courier it to your door.",
+    "cta": "Start my order on WhatsApp",
+    "note": "Courier charges and delivery time depend on your PIN code — just ask us on WhatsApp."
+  },
+  "areas": {
+    "overline": "Areas We Serve",
+    "title": "Maynaguri, Jalpaiguri, Dhupguri & All of North Bengal",
+    "subtitle": "Visit our Old Market studio, or order on WhatsApp from anywhere in India."
+  },
+  "faq": {
+    "overline": "Questions",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know before you order"
+  },
+  "share": {
+    "btn": "Share"
+  },
+  "create": {
+    "overline": "Make It Personal",
+    "title": "Design Your Frame Idea",
+    "subtitle": "Tell us who it's for and what you'd love to say — watch it come alive, then send the idea to us on WhatsApp.",
+    "q_who": "Who is it for?",
+    "q_occasion": "What's the occasion?",
+    "q_words": "The words on the frame",
+    "q_style": "Style & size",
+    "names": "Names",
+    "date": "Special date",
+    "line": "A line from your heart (optional)",
+    "title_lang": "Title language",
+    "style_collage": "Collage · 5 photos",
+    "style_classic": "Classic · 1 photo",
+    "add_photo": "Add a photo to preview",
+    "photo_note": "Stays on your phone — nothing is uploaded.",
+    "send": "Send this idea on WhatsApp",
+    "remind": "Remind me every year",
+    "hint": "After you send, just attach your photos in the same WhatsApp chat — we'll design it and send you a preview.",
+    "cta_link": "Make it personal — design your frame idea"
+  },
+  "moments": {
+    "title": "Your wall, our happiness",
+    "desc": "Got a frame from us? Send us a photo of it on your wall — with your permission, we'd love to feature your family's moment here and on our page.",
+    "cta": "Share your frame photo",
+    "share_site": "Tell a friend",
+    "follow_fb": "Follow us on Facebook"
+  },
+  "guides": {
+    "overline": "Helpful Guides",
+    "title": "Little Guides, Written With Care",
+    "subtitle": "Answers to what families ask us every day at the counter"
   }
 }

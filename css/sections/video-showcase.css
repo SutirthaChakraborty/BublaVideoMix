@@ -4,14 +4,22 @@
   color: var(--white);
 }
 
+/* Masonry via CSS columns: portrait + landscape cards pack without gaps */
 .video__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
+  display: block;
+  column-count: 3;
+  column-gap: var(--space-xl);
   margin-top: var(--space-2xl);
 }
 
 .video-card {
+  display: inline-block;          /* prevents fragmentation in older Safari */
+  width: 100%;
+  vertical-align: top;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 var(--space-xl);
   background: rgba(255,255,255,0.05);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -44,6 +52,7 @@
 
 .video-card__thumbnail img,
 .video-card__thumbnail video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -68,6 +77,7 @@
 .video-card:hover .video-card__play-btn { background: rgba(15,38,73,0.1); }
 
 .video-card__play-icon {
+  color: var(--white);
   width: 60px; height: 60px;
   background: rgba(255,255,255,0.15);
   backdrop-filter: blur(8px);
@@ -103,6 +113,7 @@
 }
 
 .video-card__title {
+  overflow-wrap: anywhere;
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--white);
@@ -172,19 +183,23 @@
 .video-modal__close:hover { background: var(--error); }
 
 @media (max-width: 1024px) {
-  .video__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-  .video__grid { grid-template-columns: repeat(2, 1fr); }
-  .video-card--portrait .video-card__thumbnail {
-    aspect-ratio: 9/12;
-  }
+  .video__grid { column-count: 2; column-gap: var(--space-lg); }
+  .video-card  { margin-bottom: var(--space-lg); }
 }
 
 @media (max-width: 480px) {
-  .video__grid { grid-template-columns: 1fr; }
+  .video__grid { column-count: 1; }
+  .video-card  { margin-bottom: var(--space-md); }
   .video-modal__player.portrait {
     width: 90vw;
   }
+  .video-card__play-icon { width: 52px; height: 52px; font-size: 18px; }
 }
+
+/* Touch devices: no hover lift (avoids sticky hover state) */
+@media (hover: none) {
+  .video-card:hover { transform: none; }
+}
+
+/* Portrait modal: keep within viewport on short screens */
+.video-modal__player.portrait .video-modal__video { max-height: 85svh; object-fit: contain; }

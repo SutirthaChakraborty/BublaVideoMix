@@ -4,15 +4,23 @@
    ============================================================ */
 
 /* ── Occasion Banner ──────────────────────────────────────── */
+/* Scrolls away with the page; the fixed .nav is offset by --ob-offset
+   (set in personalization.js) so it always sits directly below it. */
 #occasion-banner {
   --ob-accent: #c9a96e;
-  position: sticky;
-  top: 0;
-  z-index: 1200;
+  position: relative;
+  z-index: calc(var(--z-nav) + 1);
   background: linear-gradient(135deg, #0f2649 0%, #1a3a6b 60%, color-mix(in srgb, var(--ob-accent) 30%, #1a3a6b) 100%);
   border-bottom: 2px solid var(--ob-accent);
   padding: 0;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  overflow: hidden;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+#occasion-banner.is-closing {
+  opacity: 0;
+  height: 0 !important;
+  border-bottom-width: 0;
 }
 
 .ob-inner {
@@ -57,6 +65,9 @@
 }
 
 .ob-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   background: var(--ob-accent);
   color: #0f2649;
   font-weight: 700;
@@ -66,7 +77,14 @@
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
+  position: relative;
   transition: transform 0.15s, box-shadow 0.15s;
+}
+/* Expand hit area to 44px without changing the visual size */
+.ob-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
 }
 .ob-btn:hover {
   transform: translateY(-1px);
@@ -74,17 +92,28 @@
 }
 
 .ob-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 0;
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  color: rgba(255,255,255,0.65);
   font-size: 16px;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 0;
   line-height: 1;
   flex-shrink: 0;
-  transition: color 0.15s;
+  transition: color 0.15s, background-color 0.15s;
 }
-.ob-close:hover { color: #fff; }
+.ob-close:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.ob-close:focus-visible,
+.ob-btn:focus-visible { outline: 2px solid var(--gold-light, #e0c878); outline-offset: 2px; }
+
+/* Nav offset (--ob-offset) is applied in css/sections/nav.css */
 
 /* ── Featured service card (occasion-highlighted) ─────────── */
 .service-card--featured {
@@ -95,9 +124,12 @@
 
 .service-card__occasion-badge {
   position: absolute;
-  top: -10px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: linear-gradient(135deg, #c9a96e, #e8c78e);
   color: #0f2649;
   font-size: 10px;
@@ -105,7 +137,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 3px 12px;
-  border-radius: 20px;
+  border-radius: 0 0 10px 10px;
   white-space: nowrap;
   z-index: 2;
 }
@@ -113,15 +145,24 @@
 /* ── Service card blog link ───────────────────────────────── */
 .service-card__blog-link {
   display: block;
+  align-self: flex-start;
+  position: relative;
+  z-index: 2;
   margin-top: 8px;
   font-size: 12px;
-  color: var(--gold, #c9a96e);
+  color: var(--gold-dark, #a08030);
   text-decoration: none;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: color 0.15s;
 }
-.service-card__blog-link:hover { color: var(--gold-light, #e8c78e); }
+.service-card__blog-link:hover { color: var(--royal-blue, #1a3a6b); }
+/* 44px tap area without enlarging the visual link */
+.service-card__blog-link::before {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
 
 /* ── Gift Ideas Section ───────────────────────────────────── */
 .gift-ideas {
@@ -194,6 +235,7 @@
 .gift-card__cta {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 700;
   color: #1a3a6b;
@@ -228,8 +270,25 @@
 
 /* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 640px) {
-  .ob-inner { gap: 8px; padding: 8px 14px; }
-  .ob-text  { font-size: 12.5px; }
   .gift-ideas__grid { grid-template-columns: 1fr; }
   .gift-card { padding: 22px 18px; }
+}
+
+/* Compact single-row banner on phones */
+@media (max-width: 600px) {
+  .ob-inner { flex-wrap: nowrap; gap: 8px; padding: 6px 4px 6px 12px; }
+  .ob-badge,
+  .ob-emoji { display: none; }
+  .ob-text {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ob-btn { min-height: 32px; padding: 6px 12px; font-size: 11.5px; }
+  .ob-btn::after { inset: -6px -4px; }
+  .ob-close { margin: 0; }
 }

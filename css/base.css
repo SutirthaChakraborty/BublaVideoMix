@@ -119,3 +119,15 @@ html[lang="bn"] body {
   background: var(--royal-blue-dark);
   color: var(--white);
 }
+
+/* ── Overflow safety net (small phones) ── */
+img, video, iframe { max-width: 100%; }
+.btn { max-width: 100%; }
+.btn > span { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 360px) {
+  .btn.btn--lg { padding-left: 1.25rem; padding-right: 1.25rem; white-space: normal; text-align: center; }
+}
+
+/* ── Visible keyboard focus (global fallback) ── */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

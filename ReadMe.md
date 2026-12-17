@@ -1,6 +1,6 @@
 # 📷 Photo Square — Premium Photography Studio Website
 
-> **Maynaguri's premier photography studio** — a full-featured business website with an AI-powered photo editing portal, bilingual support (English + Bengali), and GitHub Pages hosting.
+> **Maynaguri's premier photography studio** — a full-featured business website with bilingual support (English + Bengali), and GitHub Pages hosting.
 
 🌐 **Live site:** [https://sutirthachakraborty.github.io/BublaVideoMix](https://sutirthachakraborty.github.io/BublaVideoMix)
 
@@ -37,47 +37,21 @@
 
 ---
 
-## 🤖 Bubla AI Portal
 
-A private AI-powered photo editing portal accessible at [`/portal.html`](portal.html).
+## ✨ Customer-facing features (Dec 2026)
 
-**Login credentials:**
-| Field | Value |
-|-------|-------|
-| Username | `bubla` |
-| Password | `bublabubla` |
+| Feature | Where | What it does |
+|---|---|---|
+| Signature Frames | `#frames` | Real 12×18 wedding & শুভ বিবাহ collage frames with "Order this design" WhatsApp links |
+| Frame idea builder | `#create` · `js/modules/frame-builder.js` | Pick who it's for, occasion, names, date and a line; live frame preview (photo stays on the device); sends the full idea on WhatsApp; yearly `.ics` reminder |
+| Gallery | `#portfolio` · `js/modules/gallery.js` | Filterable bento grid + lightbox with per-photo WhatsApp order & share; deep links `/#photo=<slug>` |
+| Order from anywhere | `#order` | 4-step WhatsApp → design → pay → pick up / courier flow |
+| #PhotoSquareMoments | after reviews | Invites customers to send wall photos; Facebook follow |
+| Areas & FAQ | `#areas`, `#faq` | Nearby places (EN + বাংলা) and FAQ (matches FAQPage schema) |
+| Share buttons | `js/modules/share.js` | Native share sheet on phones, WhatsApp share fallback |
+| Link-in-bio | `links.html` | For Instagram/Facebook bios; `?src=ig` / `?src=fb` tags WhatsApp messages with the channel |
 
-### AI Tools Available
-
-| Tool | Description |
-|------|-------------|
-| 🖼️ Remove BG | Remove background — makes it transparent or white |
-| ✨ Restore Photo | Repair scratches, tears, fading, discolouration |
-| 📸 Enhance Quality | Sharpen and improve overall image clarity |
-| 🎬 Cinematic | Apply cinematic colour grade and mood |
-| 🌈 Colorize B&W | Naturally colourise black-and-white photos |
-| 🔍 Super Resolution | 4× upscale with fine detail recovery |
-| 👤 Face Enhance | Sharpen face details and eye clarity |
-| 💆 Skin Retouch | Natural skin smoothing and tone correction |
-| 💡 Lighting Fix | Balance exposure and lighting evenly |
-| 🎭 Artistic Portrait | Elegant artistic portrait effect |
-
-### Portal Features
-- **Face Preserve toggle** — locks all faces/identities during AI processing (on by default)
-- **Negative Prompt** — specify what to exclude from the result
-- **Additional Instructions** — free-text field for custom guidance
-- **Download result** — saves the processed image directly to device
-- **API Key Settings** (⚙️ button in header) — use the built-in default key or paste your own from Google AI Studio
-
-### Gemini API Integration
-| Field | Value |
-|-------|-------|
-| Model | `gemini-2.5-flash-image` |
-| Default key | Pre-configured (works out of the box) |
-| Custom key | Paste at ⚙️ Settings — saved to `localStorage` |
-| Timeout | 60 seconds |
-| Get your own key | [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) |
-| API docs | [ai.google.dev/gemini-api/docs/image-generation](https://ai.google.dev/gemini-api/docs/image-generation) |
+Facebook: https://www.facebook.com/photo.square.2023
 
 ---
 
@@ -87,7 +61,6 @@ A private AI-powered photo editing portal accessible at [`/portal.html`](portal.
 BublaVideoMix/
 │
 ├── index.html                  # Main website (home page)
-├── portal.html                 # Bubla AI Portal (login + dashboard)
 ├── favicon.ico
 ├── manifest.json               # PWA manifest
 ├── robots.txt
@@ -140,10 +113,6 @@ BublaVideoMix/
 │   │   ├── footer.css          # Footer layout
 │   │   ├── floating-cta.css    # Floating CTA buttons
 │   │   └── preloader.css       # Page preloader animation
-│   └── portal/
-│       ├── portal-login.css    # Portal login screen styles
-│       ├── portal-dashboard.css # Portal dashboard + API settings modal
-│       └── portal-components.css # Shared portal component styles
 │
 ├── js/
 │   ├── app.js                  # Main entry point — initialises all modules
@@ -161,13 +130,8 @@ BublaVideoMix/
 │   │   ├── smooth-scroll.js    # Smooth anchor scrolling
 │   │   ├── testimonials.js     # Testimonials auto-carousel
 │   │   └── video-player.js     # Video section player controls
-│   ├── portal/
-│   │   ├── auth.js             # Portal login / logout / session (sessionStorage)
 │   │   ├── dashboard.js        # Dashboard orchestrator — upload → process → result
 │   │   ├── file-upload.js      # Drag-and-drop / click image uploader
-│   │   ├── prompt-builder.js   # AI tool selector + Gemini prompt generator
-│   │   └── api-handler.js      # Gemini REST API integration + key management
-│   └── ai-tools/               # Individual AI tool descriptor modules
 │       ├── background-remove.js
 │       ├── restore.js
 │       ├── portrait-enhance.js
@@ -179,7 +143,6 @@ BublaVideoMix/
 │       └── artistic-portrait.js
 │
 └── lang/
-    ├── en.json                 # English translations (74 home keys + 41 portal keys)
     └── bn.json                 # Bengali translations (full parity with English)
 ```
 
@@ -197,16 +160,8 @@ BublaVideoMix/
 | Videos | `#videos` | Videography showreel (wedding + printing videos) |
 | Testimonials | `#testimonials` | Auto-scrolling customer reviews carousel |
 | Contact | `#contact` | WhatsApp contact form + embedded Google Map |
-| Footer | — | Links, contact info, portal link |
 | Floating CTA | — | Sticky 📍 Directions / 📞 Call / WhatsApp buttons |
 
-### `portal.html` — AI Portal
-
-| View | Description |
-|------|-------------|
-| Login | ID + password form with session persistence |
-| Dashboard | 4-step workflow: Upload → Select Tools → Process → Download |
-| API Settings modal | ⚙️ header button — manage Gemini API key |
 
 ---
 
@@ -235,7 +190,6 @@ Then open: [http://localhost:5500](http://localhost:5500)
 | HTML | HTML5 — semantic, ARIA-labelled |
 | CSS | CSS3 — custom properties, Grid, Flexbox, no framework |
 | JavaScript | Vanilla ES Modules — no build step, no bundler |
-| AI | Google Gemini 2.0 Flash (image generation) via REST API |
 | i18n | Custom `LanguageManager` — JSON lang files, `data-i18n` attributes |
 | PWA | `manifest.json` — installable as app |
 | SEO | Schema.org `PhotographyBusiness`, Open Graph, Twitter Card, Geo tags |

@@ -72,9 +72,12 @@
   margin-bottom: var(--space-lg);
 }
 
-.footer__links li { margin-bottom: var(--space-sm); }
+.footer__links li { margin-bottom: var(--space-2xs); }
 
 .footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   font-size: var(--text-sm);
   color: var(--gray-300);
   transition: color var(--duration-fast) ease;
@@ -107,6 +110,15 @@
   color: var(--gray-400);
 }
 
+.footer__contact-item a,
+.footer__bottom a {
+  /* 44px tap area without shifting layout */
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+  overflow-wrap: anywhere;
+}
+
 .footer__bottom a {
   color: var(--gold-light);
   transition: color var(--duration-fast) ease;
@@ -118,7 +130,17 @@
   .footer__grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
 }
 
+/* Touch screens: 44px tap rows */
+@media (pointer: coarse), (max-width: 768px) {
+  .footer__links li { margin-bottom: 0; }
+  .footer__links a { min-height: 44px; }
+  .footer__contact-item { align-items: center; margin-bottom: var(--space-xs); }
+}
+
 @media (max-width: 768px) {
   .footer__grid { grid-template-columns: 1fr; }
+  /* Long link lists flow in two columns so 44px rows don't add excess height */
+  .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
+  .footer__links a { overflow-wrap: anywhere; line-height: 1.3; }
   .footer__bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
 }

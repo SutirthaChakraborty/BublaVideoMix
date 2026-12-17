@@ -47,7 +47,7 @@
 
 .contact__map iframe {
   width: 100%;
-  height: 360px;
+  height: clamp(260px, 60vw, 360px);
   border: none;
   display: block;
 }
@@ -88,6 +88,11 @@
 }
 
 .contact__info-value a {
+  /* 44px tap area without shifting layout */
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+  overflow-wrap: anywhere;
   color: var(--royal-blue);
   transition: color var(--duration-fast) ease;
 }
@@ -103,6 +108,8 @@
 
 .contact__rating .stars { font-size: var(--text-base); }
 
+.contact__layout > * { min-width: 0; }
+
 @media (max-width: 1024px) {
-  .contact__layout { grid-template-columns: 1fr; }
+  .contact__layout { grid-template-columns: 1fr; gap: var(--space-2xl); }
 }
