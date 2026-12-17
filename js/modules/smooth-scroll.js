@@ -3,6 +3,7 @@
    ============================================================ */
 
 export function initSmoothScroll() {
+  let lastScrollY = window.scrollY;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const menuToggle = document.querySelector('.nav__menu-toggle');
   const mobileMenu = document.querySelector('.mobile-menu');
@@ -15,26 +16,74 @@ export function initSmoothScroll() {
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const href = link.getAttribute('href');
-      if (href === '#') return;
-      let target = null;
-      try { target = document.querySelector(href); } catch (err) { return; }
-      if (target) {
-        e.preventDefault();
-        setMenu(false);
-        target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-        if (history.replaceState) history.replaceState(null, '', href);
-      }
-    });
+  // ── In-page links: land the section's heading just under the nav ──
+  // Sections have ~4–8rem top padding; scrolling to the raw section edge
+  // left a big empty band and pushed the content below the fold.
+  const navEl = document.querySelector('.nav');
+  let autoScrolling = false;
+  let settleTimer = null;
+
+  function targetY(el) {
+    const navH = navEl ? navEl.offsetHeight : 72;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const isSection = el.matches('section, .section');
+    const pad = isSection ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0;
+    const breathing = isSection ? Math.min(32, pad) : 16;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(max, Math.round(top + pad - breathing - navH)));
+  }
+
+  function goTo(el, smooth) {
+    autoScrolling = true;
+    if (navEl) navEl.classList.remove('nav--hidden');
+    window.scrollTo({ top: targetY(el), behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+    // Images/videos above may finish loading mid-scroll and shift the layout:
+    // once the scroll settles, correct the position.
+    const settle = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        const y = targetY(el);
+        if (Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: y, behavior: 'instant' });
+        lastScrollY = window.scrollY;
+        autoScrolling = false;
+      }, 140);
+    };
+    if ('onscrollend' in window) {
+      window.addEventListener('scrollend', settle, { once: true });
+      setTimeout(settle, 1600); // in case no scroll happened
+    } else {
+      setTimeout(settle, 900);
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented) return;
+    const href = link.getAttribute('href');
+    if (href === '#' || href.startsWith('#photo=')) return;
+    let target = null;
+    try { target = document.querySelector(href); } catch (err) { return; }
+    if (!target) return;
+    e.preventDefault();
+    setMenu(false);
+    goTo(target, true);
+    if (history.replaceState) history.replaceState(null, '', href);
   });
 
+  // Opening photosquare.co.in/#services directly: same placement after load
+  const initialHash = location.hash;
+  if (initialHash && initialHash.length > 1 && !initialHash.startsWith('#photo=')) {
+    window.addEventListener('load', () => {
+      let el = null;
+      try { el = document.querySelector(initialHash); } catch (err) { return; }
+      if (el) setTimeout(() => goTo(el, false), 60);
+    }, { once: true });
+  }
+
   // Nav scroll behavior
-  const nav = document.querySelector('.nav');
+  const nav = navEl;
   if (!nav) return;
 
-  let lastScrollY = window.scrollY;
   let ticking = false;
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const links = new Map(sections.map(s => [s, document.querySelector(`.nav__link[href="#${s.id}"]`)]));
@@ -46,7 +95,7 @@ export function initSmoothScroll() {
 
     nav.classList.toggle('nav--solid', scrollY > 100);
 
-    if (menuOpen) nav.classList.remove('nav--hidden');
+    if (menuOpen || autoScrolling) nav.classList.remove('nav--hidden');
     else if (scrollY > lastScrollY + 10 && scrollY > 400) nav.classList.add('nav--hidden');
     else if (scrollY < lastScrollY - 5) nav.classList.remove('nav--hidden');
 

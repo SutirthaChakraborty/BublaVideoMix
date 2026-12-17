@@ -78,7 +78,12 @@
     "filter_collage": "Collages",
     "filter_gifts": "Gifts",
     "filter_studio": "Our Studio",
-    "show_more": "Show all photos"
+    "show_more": "Show all photos",
+    "hint": "Tap any photo to see it big — and order it in one tap",
+    "cta_title": "Your memories could be next on this wall",
+    "cta_text": "Send us your photo on WhatsApp — we frame it with your names and date, and can courier it across India.",
+    "cta_wa": "Order a frame like this",
+    "cta_design": "Design yours"
   },
   "video_showcase": {
     "section_title": "Video Showcase",

@@ -14,6 +14,7 @@ export function initGallery() {
   const lightbox = initLightbox(grid);
   initFilters(grid);
   initShowMore(grid);
+  initWallEffects(grid);
 
   // Shared links like photosquare.co.in/#photo=<slug> open that photo
   const openFromHash = () => {
@@ -54,13 +55,15 @@ function initFilters(grid) {
       grid.querySelectorAll('.g-item').forEach(item => {
         const show = filter === 'all' || item.dataset.category === filter;
         item.hidden = !show;
-        if (show) {
-          // restart entrance animation
-          item.style.animation = 'none';
-          void item.offsetWidth;
-          item.style.animation = '';
-        }
       });
+      // replay the staggered reveal for the photos now on the wall
+      grid.querySelectorAll('.g-item:not([hidden])').forEach((item, i) => {
+        item.classList.remove('is-in');
+        item.style.setProperty('--d', `${Math.min(i, 8) * 60}ms`);
+      });
+      void grid.offsetWidth;
+      requestAnimationFrame(() => grid.querySelectorAll('.g-item:not([hidden])').forEach(item => item.classList.add('is-in')));
+      moveInk(btn);
       // A filtered view is short enough — never collapse it
       if (filter !== 'all') grid.classList.remove('is-collapsed');
     });
@@ -201,4 +204,92 @@ function decodeEntities(s) {
   const t = document.createElement('textarea');
   t.innerHTML = s;
   return t.value;
+}
+
+
+/* ── Gallery-wall polish: filter counts, sliding ink, reveal, tilt ── */
+function moveInk(btn) {
+  const bar = btn && btn.parentElement;
+  if (!bar) return;
+  bar.style.setProperty('--ink-x', `${btn.offsetLeft}px`);
+  bar.style.setProperty('--ink-y', `${btn.offsetTop}px`);
+  bar.style.setProperty('--ink-w', `${btn.offsetWidth}px`);
+  bar.style.setProperty('--ink-h', `${btn.offsetHeight}px`);
+  bar.classList.add('has-ink');
+  // keep the active pill in view when the bar scrolls sideways on phones
+  if (bar.scrollWidth > bar.clientWidth) {
+    const target = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }
+}
+
+function initWallEffects(grid) {
+  const items = Array.from(grid.querySelectorAll('.g-item'));
+  const bar = document.querySelector('.portfolio__filters');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Count badges ("Frames 5")
+  if (bar) {
+    bar.querySelectorAll('.filter-btn').forEach(btn => {
+      const f = btn.dataset.filter;
+      const n = f === 'all' ? items.length : items.filter(i => i.dataset.category === f).length;
+      if (!btn.querySelector('.filter-btn__n')) {
+        const b = document.createElement('span');
+        b.className = 'filter-btn__n';
+        b.textContent = n;
+        b.setAttribute('aria-hidden', 'true');
+        btn.appendChild(b);
+      }
+    });
+    const edge = () => bar.classList.toggle('is-end', bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4);
+    bar.addEventListener('scroll', edge, { passive: true });
+    edge();
+    const place = () => moveInk(bar.querySelector('.filter-btn.active') || bar.querySelector('.filter-btn'));
+    place();
+    window.addEventListener('resize', place, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    // labels change length when the language switches
+    new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  // Staggered scroll reveal
+  if (!reduce && 'IntersectionObserver' in window) {
+    grid.classList.add('js-reveal');
+    const io = new IntersectionObserver(entries => {
+      const incoming = entries.filter(e => e.isIntersecting).map(e => e.target);
+      incoming.forEach((el, i) => {
+        el.style.setProperty('--d', `${i * 70}ms`);
+        el.classList.add('is-in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+    // once revealed, drop the delay so hover feels instant
+    grid.addEventListener('transitionend', e => {
+      if (e.propertyName === 'opacity' && e.target.classList.contains('g-item')) e.target.style.setProperty('--d', '0ms');
+    });
+    // anything hidden behind "Show all photos" appears immediately when expanded
+    document.getElementById('galleryMore')?.addEventListener('click', () => {
+      items.forEach((el, i) => { if (!el.classList.contains('is-in')) { el.style.setProperty('--d', `${(i % 4) * 60}ms`); el.classList.add('is-in'); } });
+    });
+  } else {
+    items.forEach(el => el.classList.add('is-in'));
+  }
+
+  // Gentle 3D tilt toward the cursor (mouse/trackpad only)
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    items.forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
+        el.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      });
+    });
+  }
 }

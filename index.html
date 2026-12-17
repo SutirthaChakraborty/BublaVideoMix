@@ -85,6 +85,7 @@
   <link rel="stylesheet" href="css/sections/personalization.css">
   <link rel="stylesheet" href="css/sections/showcase.css">
   <link rel="stylesheet" href="css/sections/warm.css">
+  <link rel="stylesheet" href="css/sections/gallery-luxe.css">
   <link rel="stylesheet" href="css/responsive.css">
 
   <!-- PWA -->
@@ -1149,92 +1150,104 @@
         </header>
 
         <div class="portfolio__filters" role="group" aria-label="Filter portfolio">
-          <button class="filter-btn active" data-filter="all"     aria-pressed="true"  data-i18n="portfolio.filter_all">All</button>
-          <button class="filter-btn"        data-filter="frames"  aria-pressed="false" data-i18n="portfolio.filter_frames">Frames</button>
-          <button class="filter-btn"        data-filter="collage" aria-pressed="false" data-i18n="portfolio.filter_collage">Collages</button>
-          <button class="filter-btn"        data-filter="gifts"   aria-pressed="false" data-i18n="portfolio.filter_gifts">Gifts</button>
-          <button class="filter-btn"        data-filter="studio"  aria-pressed="false" data-i18n="portfolio.filter_studio">Our Studio</button>
+          <button class="filter-btn active" data-filter="all"     aria-pressed="true"><span data-i18n="portfolio.filter_all">All</span></button>
+          <button class="filter-btn"        data-filter="frames"  aria-pressed="false"><span data-i18n="portfolio.filter_frames">Frames</span></button>
+          <button class="filter-btn"        data-filter="collage" aria-pressed="false"><span data-i18n="portfolio.filter_collage">Collages</span></button>
+          <button class="filter-btn"        data-filter="gifts"   aria-pressed="false"><span data-i18n="portfolio.filter_gifts">Gifts</span></button>
+          <button class="filter-btn"        data-filter="studio"  aria-pressed="false"><span data-i18n="portfolio.filter_studio">Our Studio</span></button>
         </div>
 
+        <p class="pf-hint"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg><span data-i18n="portfolio.hint">Tap any photo to see it big — and order it in one tap</span></p>
+
         <div class="gallery-grid is-collapsed" id="galleryGrid" aria-live="polite">
-            <a data-slug="wedding-couple-photo-frame-12x18-maynaguri" class="g-item g-item--feature" href="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" data-category="frames" data-title="12″×18″ Wedding Portrait Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20Wedding%20Portrait%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="wedding-couple-photo-frame-12x18-maynaguri" class="g-item g-item--feature g-item--gold" href="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" data-category="frames" data-title="12″×18″ Wedding Portrait Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20Wedding%20Portrait%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <picture><source type="image/webp" srcset="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri-800.webp 800w, assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw"><img src="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" alt="12 x 18 inch wedding reception photo frame with dark wood moulding, ivory mount and gold inner border — made by Photo Square, Maynaguri" width="1600" height="1066" loading="lazy" decoding="async"></picture>
               <span class="g-item__cap"><span class="g-item__cat">Wedding Frame</span><span class="g-item__title">12″×18″ Wedding Portrait Frame</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="shubho-bibaho-wedding-collage-frame-12x18" class="g-item g-item--feature" href="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" data-category="collage" data-title="12″×18″ শুভ বিবাহ Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20%E0%A6%B6%E0%A7%81%E0%A6%AD%20%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="shubho-bibaho-wedding-collage-frame-12x18" class="g-item g-item--feature g-item--silver" href="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" data-category="collage" data-title="12″×18″ শুভ বিবাহ Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20%E0%A6%B6%E0%A7%81%E0%A6%AD%20%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <picture><source type="image/webp" srcset="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18-800.webp 800w, assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw"><img src="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" alt="12 x 18 inch Bengali wedding collage frame with শুভ বিবাহ title, wedding date and five couple photos in a silver frame — Photo Square, Maynaguri" width="1600" height="1066" loading="lazy" decoding="async"></picture>
               <span class="g-item__cap"><span class="g-item__cat">Wedding Collage</span><span class="g-item__title">12″×18″ শুভ বিবাহ Collage Frame</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="custom-photo-collage-poster-frame" class="g-item g-item--wide" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.50%20PM.jpeg" data-category="collage" data-title="Custom Photo Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Custom%20Photo%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/custom-photo-collage-poster-frame-720.webp" alt="Large custom photo collage frame with family portraits, made at Photo Square Maynaguri" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Collage</span><span class="g-item__title">Custom Photo Collage Frame</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="family-photo-wall-collage-frames" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.45%20PM%20%281%29.jpeg" data-category="collage" data-title="Family Photo Wall — Frame Set" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Family%20Photo%20Wall%20%E2%80%94%20Frame%20Set.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="family-photo-wall-collage-frames" class="g-item g-item--tall g-item--gold" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.45%20PM%20%281%29.jpeg" data-category="collage" data-title="Family Photo Wall — Frame Set" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Family%20Photo%20Wall%20%E2%80%94%20Frame%20Set.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <img src="assets/images/portfolio/gallery/family-photo-wall-collage-frames-720.webp" alt="Family photo wall made with a set of black photo frames around a centre frame" width="405" height="720" loading="lazy" decoding="async">
               <span class="g-item__cap"><span class="g-item__cat">Collage</span><span class="g-item__title">Family Photo Wall — Frame Set</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="framed-portrait-wall-display" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM%20%281%29.jpeg" data-category="frames" data-title="Framed Portraits on Display" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Framed%20Portraits%20on%20Display.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/framed-portrait-wall-display-720.webp" alt="Framed portraits and baby photo frames on display at Photo Square" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Framed Portraits on Display</span></span>
+            <a data-slug="custom-photo-collage-poster-frame" class="g-item g-item--wide g-item--wood" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.50%20PM.jpeg" data-category="collage" data-title="Custom Photo Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Custom%20Photo%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/custom-photo-collage-poster-frame-720.webp" alt="Large custom photo collage frame with family portraits, made at Photo Square Maynaguri" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Collage</span><span class="g-item__title">Custom Photo Collage Frame</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="framed-portraits-and-photo-gifts-display" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.43%20PM.jpeg" data-category="gifts" data-title="Framed Portraits &amp; Photo Gifts" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Framed%20Portraits%20%26%20Photo%20Gifts.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/framed-portraits-and-photo-gifts-display-720.webp" alt="Framed portraits, photo cushions and personalised photo gifts on shelves" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Gifts</span><span class="g-item__title">Framed Portraits &amp; Photo Gifts</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="photo-frame-moulding-collection" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.43%20PM%20%281%29.jpeg" data-category="frames" data-title="Frame Moulding Collection" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Frame%20Moulding%20Collection.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/photo-frame-moulding-collection-720.webp" alt="Collection of wooden and golden photo frame mouldings with mounts" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Frame Moulding Collection</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="photo-wall-gallery-frames-set" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.50%20PM%20%281%29.jpeg" data-category="collage" data-title="Photo Wall Gallery Set" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Photo%20Wall%20Gallery%20Set.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/photo-wall-gallery-frames-set-720.webp" alt="Photo wall gallery set of frames arranged around a family photo" width="405" height="720" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Collage</span><span class="g-item__title">Photo Wall Gallery Set</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="photo-frames-and-gifts-shelf" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM%20%282%29.jpeg" data-category="gifts" data-title="Frames &amp; Gift Shelf" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Frames%20%26%20Gift%20Shelf.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/photo-frames-and-gifts-shelf-720.webp" alt="Shelf of framed photos and personalised gifts at Photo Square" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Gifts</span><span class="g-item__title">Frames &amp; Gift Shelf</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="photo-gifts-glass-shelf" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.51%20PM.jpeg" data-category="gifts" data-title="Photo Gifts &amp; Décor" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Photo%20Gifts%20%26%20D%C3%A9cor.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="photo-gifts-glass-shelf" class="g-item g-item--tall g-item--black" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.51%20PM.jpeg" data-category="gifts" data-title="Photo Gifts &amp; Décor" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Photo%20Gifts%20%26%20D%C3%A9cor.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <img src="assets/images/portfolio/gallery/photo-gifts-glass-shelf-720.webp" alt="Glass shelf with personalised photo gifts and small frames" width="405" height="720" loading="lazy" decoding="async">
               <span class="g-item__cap"><span class="g-item__cat">Gifts</span><span class="g-item__title">Photo Gifts &amp; Décor</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="wooden-photo-frames-stock" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM.jpeg" data-category="frames" data-title="Wooden Frames in Stock" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Wooden%20Frames%20in%20Stock.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/wooden-photo-frames-stock-720.webp" alt="Wooden photo frames with ivory mounts ready for framing" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Wooden Frames in Stock</span></span>
+            <a data-slug="framed-portrait-wall-display" class="g-item g-item--land g-item--walnut" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM%20%281%29.jpeg" data-category="frames" data-title="Framed Portraits on Display" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Framed%20Portraits%20on%20Display.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/framed-portrait-wall-display-720.webp" alt="Framed portraits and baby photo frames on display at Photo Square" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Framed Portraits on Display</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="premium-frame-mouldings" class="g-item g-item--land" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.45%20PM.jpeg" data-category="frames" data-title="Premium Frame Mouldings" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Premium%20Frame%20Mouldings.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
-              <img src="assets/images/portfolio/gallery/premium-frame-mouldings-720.webp" alt="Premium dark wood and gold photo frame mouldings" width="720" height="405" loading="lazy" decoding="async">
-              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Premium Frame Mouldings</span></span>
-              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
-            </a>
-            <a data-slug="photo-square-shop-front-maynaguri" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM.jpeg" data-category="studio" data-title="Our Shop — Old Market, Maynaguri" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Our%20Shop%20%E2%80%94%20Old%20Market%2C%20Maynaguri.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="photo-square-shop-front-maynaguri" class="g-item g-item--tall g-item--wood" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM.jpeg" data-category="studio" data-title="Our Shop — Old Market, Maynaguri" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Our%20Shop%20%E2%80%94%20Old%20Market%2C%20Maynaguri.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <img src="assets/images/portfolio/gallery/photo-square-shop-front-maynaguri-720.webp" alt="Photo Square shop front with signboard at Old Market, Maynaguri" width="405" height="720" loading="lazy" decoding="async">
               <span class="g-item__cap"><span class="g-item__cat">Our Studio</span><span class="g-item__title">Our Shop — Old Market, Maynaguri</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="photo-square-studio-interior-maynaguri" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM%20%281%29.jpeg" data-category="studio" data-title="Inside Our Studio" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Inside%20Our%20Studio.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="premium-frame-mouldings" class="g-item g-item--land g-item--black" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.45%20PM.jpeg" data-category="frames" data-title="Premium Frame Mouldings" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Premium%20Frame%20Mouldings.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/premium-frame-mouldings-720.webp" alt="Premium dark wood and gold photo frame mouldings" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Premium Frame Mouldings</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="photo-square-studio-interior-maynaguri" class="g-item g-item--tall g-item--gold" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM%20%281%29.jpeg" data-category="studio" data-title="Inside Our Studio" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Inside%20Our%20Studio.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <img src="assets/images/portfolio/gallery/photo-square-studio-interior-maynaguri-720.webp" alt="Inside the Photo Square photo studio in Maynaguri" width="405" height="720" loading="lazy" decoding="async">
               <span class="g-item__cap"><span class="g-item__cat">Our Studio</span><span class="g-item__title">Inside Our Studio</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="photo-square-shop-entrance-old-market" class="g-item g-item--tall" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM%20%282%29.jpeg" data-category="studio" data-title="Studio Entrance" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Studio%20Entrance.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="framed-portraits-and-photo-gifts-display" class="g-item g-item--land g-item--wood" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.43%20PM.jpeg" data-category="gifts" data-title="Framed Portraits &amp; Photo Gifts" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Framed%20Portraits%20%26%20Photo%20Gifts.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/framed-portraits-and-photo-gifts-display-720.webp" alt="Framed portraits, photo cushions and personalised photo gifts on shelves" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Gifts</span><span class="g-item__title">Framed Portraits &amp; Photo Gifts</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="photo-wall-gallery-frames-set" class="g-item g-item--tall g-item--black" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.50%20PM%20%281%29.jpeg" data-category="collage" data-title="Photo Wall Gallery Set" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Photo%20Wall%20Gallery%20Set.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/photo-wall-gallery-frames-set-720.webp" alt="Photo wall gallery set of frames arranged around a family photo" width="405" height="720" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Collage</span><span class="g-item__title">Photo Wall Gallery Set</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="photo-frame-moulding-collection" class="g-item g-item--land g-item--walnut" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.43%20PM%20%281%29.jpeg" data-category="frames" data-title="Frame Moulding Collection" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Frame%20Moulding%20Collection.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/photo-frame-moulding-collection-720.webp" alt="Collection of wooden and golden photo frame mouldings with mounts" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Frame Moulding Collection</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="photo-square-shop-entrance-old-market" class="g-item g-item--tall g-item--wood" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.42%20PM%20%282%29.jpeg" data-category="studio" data-title="Studio Entrance" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Studio%20Entrance.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <img src="assets/images/portfolio/gallery/photo-square-shop-entrance-old-market-720.webp" alt="Entrance of Photo Square studio with photo frame display" width="405" height="720" loading="lazy" decoding="async">
               <span class="g-item__cap"><span class="g-item__cat">Our Studio</span><span class="g-item__title">Studio Entrance</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="photo-frames-and-gifts-shelf" class="g-item g-item--land g-item--black" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM%20%282%29.jpeg" data-category="gifts" data-title="Frames &amp; Gift Shelf" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Frames%20%26%20Gift%20Shelf.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/photo-frames-and-gifts-shelf-720.webp" alt="Shelf of framed photos and personalised gifts at Photo Square" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Gifts</span><span class="g-item__title">Frames &amp; Gift Shelf</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="wooden-photo-frames-stock" class="g-item g-item--land g-item--gold" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.44%20PM.jpeg" data-category="frames" data-title="Wooden Frames in Stock" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Wooden%20Frames%20in%20Stock.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <img src="assets/images/portfolio/gallery/wooden-photo-frames-stock-720.webp" alt="Wooden photo frames with ivory mounts ready for framing" width="720" height="405" loading="lazy" decoding="async">
+              <span class="g-item__cap"><span class="g-item__cat">Frames</span><span class="g-item__title">Wooden Frames in Stock</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
         </div>
         <div class="gallery-more">
           <button class="btn btn--outline-blue gallery-more__btn" id="galleryMore" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span data-i18n="portfolio.show_more">Show all photos</span> <span class="gallery-more__count"></span></button>
+        </div>
+        <div class="pf-cta">
+          <div class="pf-cta__copy">
+            <p class="pf-cta__title" data-i18n="portfolio.cta_title">Your memories could be next on this wall</p>
+            <p class="pf-cta__text" data-i18n="portfolio.cta_text">Send us your photo on WhatsApp — we frame it with your names and date, and can courier it across India.</p>
+          </div>
+          <div class="pf-cta__actions">
+            <a class="btn btn--gold btn--icon" href="https://wa.me/919832008268?text=Hi%20Photo%20Square%21%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20a%20frame%20like%20this.%20My%20city%20%2F%20PIN%20code%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span data-i18n="portfolio.cta_wa">Order a frame like this</span></a>
+            <a class="btn pf-cta__ghost btn--icon" href="#create"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg><span data-i18n="portfolio.cta_design">Design yours</span></a>
+          </div>
         </div>
       </div>
 

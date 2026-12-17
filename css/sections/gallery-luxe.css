@@ -1,0 +1,370 @@
+/* ============================================================
+   PHOTO SQUARE — Portfolio "Gallery Wall"
+   A dark, softly lit exhibition wall. Every photo hangs in a
+   real-looking frame (gold, silver, wood, walnut, black) with an
+   ivory mat, a numbered museum plaque, a light sheen and a
+   gentle 3D tilt on desktop. Loaded after showcase.css.
+   ============================================================ */
+
+/* ── The wall ── */
+.portfolio {
+  --wall-text: #f4ede0;
+  --wall-muted: rgba(244, 237, 224, 0.68);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--wall-text);
+  background:
+    radial-gradient(1100px 520px at 50% -6%, rgba(240, 206, 120, 0.22), transparent 62%),
+    radial-gradient(700px 520px at 6% 38%, rgba(201, 168, 76, 0.08), transparent 70%),
+    radial-gradient(900px 640px at 100% 100%, rgba(26, 58, 107, 0.38), transparent 65%),
+    linear-gradient(180deg, #1b1612 0%, #14100d 55%, #100d0b 100%);
+}
+/* faint plaster texture */
+.portfolio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 4px);
+}
+/* gold hairlines top and bottom */
+.portfolio::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 200, 120, 0.7), transparent);
+  pointer-events: none;
+}
+
+.portfolio .section-header__title { color: #fbf5ea; text-shadow: 0 2px 30px rgba(240, 206, 120, 0.18); }
+.portfolio .section-header__subtitle { color: var(--wall-muted); }
+.portfolio .section-header__overline { color: var(--gold-light); letter-spacing: 0.22em; }
+
+/* ── Filters: glass pill bar with a sliding gold ink ── */
+.portfolio .portfolio__filters {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--space-md);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(224, 200, 120, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 30px rgba(0,0,0,0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.portfolio .portfolio__filters::-webkit-scrollbar { display: none; }
+.portfolio .portfolio__filters::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--ink-y, 6px);
+  width: var(--ink-w, 0px);
+  height: var(--ink-h, 44px);
+  transform: translateX(var(--ink-x, 0px));
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6dd92 0%, #d9b65c 45%, #a8822f 100%);
+  box-shadow: 0 6px 22px rgba(201, 168, 76, 0.38), inset 0 1px 0 rgba(255,255,255,0.45);
+  transition: transform 0.5s var(--ease-out-expo), width 0.5s var(--ease-out-expo);
+  opacity: 0;
+}
+.portfolio .portfolio__filters.has-ink::before { opacity: 1; }
+
+.portfolio .filter-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wall-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+.portfolio .filter-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.portfolio .filter-btn.active { color: #1c1a18; background: linear-gradient(135deg, #f6dd92, #c9a84c); }
+.portfolio .has-ink .filter-btn.active,
+.portfolio .has-ink .filter-btn.active:hover { background: transparent; }
+.filter-btn__n {
+  min-width: 1.45em;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  background: rgba(255,255,255,0.1);
+}
+.filter-btn.active .filter-btn__n { background: rgba(28, 26, 24, 0.14); }
+
+.pf-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 auto var(--space-xl);
+  color: rgba(244, 237, 224, 0.55);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.pf-hint .ic { width: 15px; height: 15px; color: var(--gold-light); flex: none; }
+
+/* ── Grid: 4 columns down to tablet (the order is packed hole-free for 4 and 2) ── */
+.portfolio .gallery-grid {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(150px, 15vw, 210px);
+  gap: clamp(14px, 1.8vw, 26px);
+  counter-reset: art;
+  perspective: 1200px;
+}
+
+/* ── A framed print ── */
+.portfolio .g-item {
+  cursor: zoom-in;
+  --fw: 11px;          /* frame moulding width */
+  --mat: 6px;          /* ivory mat */
+  --pad: calc(var(--fw) + var(--mat));
+  --frame: linear-gradient(135deg, #5b3d25 0%, #2c1c10 32%, #6e4b2e 52%, #2a190d 74%, #573a22 100%);
+  counter-increment: art;
+  padding: var(--pad);
+  border-radius: 3px;
+  background: var(--frame);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 190, 0.16),
+    inset 0 2px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.45),
+    0 24px 40px -18px rgba(0, 0, 0, 0.9),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  animation: none;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo),
+    opacity 0.9s var(--ease-out-expo) var(--d, 0ms),
+    filter 0.9s var(--ease-out-expo) var(--d, 0ms),
+    translate 0.9s var(--ease-out-expo) var(--d, 0ms);
+}
+.portfolio .g-item--gold {
+  --frame: linear-gradient(135deg, #8a6420 0%, #f3d98c 20%, #b4892f 42%, #fde9a8 60%, #9a7226 82%, #d9b660 100%);
+}
+.portfolio .g-item--silver {
+  --frame: linear-gradient(135deg, #7d8186 0%, #eef0f2 22%, #9da1a6 44%, #f7f8f9 62%, #7f8388 84%, #c9ccd0 100%);
+}
+.portfolio .g-item--black {
+  --frame: linear-gradient(135deg, #2b2b2b 0%, #0c0c0c 40%, #363636 58%, #0a0a0a 100%);
+}
+.portfolio .g-item--walnut {
+  --frame: linear-gradient(135deg, #7a5233 0%, #3f2715 35%, #8b6040 55%, #3a2414 78%, #6d4729 100%);
+}
+
+/* ivory mat around the photo */
+.portfolio .g-item > img,
+.portfolio .g-item > picture {
+  position: relative;
+  border-radius: 1px;
+  box-shadow:
+    0 0 0 var(--mat) #f3ecdf,
+    0 0 0 calc(var(--mat) + 1px) rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.portfolio .g-item img {
+  border-radius: 1px;
+  transform: none;
+  transition: filter 0.5s ease;
+}
+.portfolio .g-item:hover img { transform: none; filter: saturate(1.08) brightness(1.04); }
+
+/* photo sits slightly recessed under the mat */
+.portfolio .g-item::after {
+  inset: var(--pad);
+  border: 0;
+  border-radius: 1px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+/* light sweep */
+.portfolio .g-item::before {
+  content: '';
+  position: absolute;
+  inset: var(--pad);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  transition: background-position 1.1s var(--ease-out-expo);
+}
+
+/* Hover / focus: lift toward the light */
+.portfolio .g-item:hover,
+.portfolio .g-item:focus-visible {
+  --lift: -8px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 190, 0.22),
+    inset 0 2px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.45),
+    0 40px 60px -22px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(224, 200, 120, 0.25),
+    0 0 46px rgba(240, 206, 120, 0.16);
+}
+.portfolio .g-item:hover::before,
+.portfolio .g-item:focus-visible::before { background-position: -30% 0; }
+
+/* ── Museum plaque ── */
+.portfolio .g-item__cap {
+  left: calc(var(--pad) + 10px);
+  right: auto;
+  bottom: calc(var(--pad) + 10px);
+  z-index: 3;
+  max-width: calc(100% - 2 * var(--pad) - 20px);
+  padding: 0.55rem 0.8rem 0.6rem;
+  gap: 1px;
+  border-radius: 6px;
+  background: rgba(16, 12, 9, 0.66);
+  border: 1px solid rgba(224, 200, 120, 0.32);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+.portfolio .g-item__cat::before {
+  content: 'No. ' counter(art, decimal-leading-zero) '  ·  ';
+  white-space: pre;
+  color: rgba(244, 237, 224, 0.6);
+  letter-spacing: 0.1em;
+}
+.portfolio .g-item__cat { font-size: 0.62rem; color: var(--gold-light); }
+.portfolio .g-item__title {
+  color: #fbf5ea;
+  font-size: 0.98rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portfolio .g-item--feature .g-item__title { font-size: 1.2rem; white-space: normal; }
+
+.portfolio .g-item__zoom {
+  top: calc(var(--pad) + 10px);
+  right: calc(var(--pad) + 10px);
+  z-index: 3;
+  background: linear-gradient(135deg, #f6dd92, #c9a84c);
+  color: #1c1a18;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Scroll reveal (enabled by JS only) ── */
+.gallery-grid.js-reveal .g-item:not(.is-in) {
+  opacity: 0;
+  translate: 0 34px;
+  filter: blur(6px);
+}
+
+/* ── Show-all button on the dark wall ── */
+.portfolio .gallery-more__btn {
+  color: var(--wall-text);
+  border-color: rgba(224, 200, 120, 0.6);
+  background: rgba(255, 255, 255, 0.04);
+}
+.portfolio .gallery-more__btn:hover { background: var(--gold); border-color: var(--gold); color: #1c1a18; }
+
+/* ── Closing CTA band ── */
+.pf-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+  padding: clamp(1.1rem, 2.4vw, 1.75rem) clamp(1.1rem, 3vw, 2.25rem);
+  border-radius: 18px;
+  border: 1px solid rgba(224, 200, 120, 0.3);
+  background:
+    radial-gradient(500px 160px at 0% 0%, rgba(240, 206, 120, 0.16), transparent 70%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.pf-cta__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  color: #fbf5ea;
+  line-height: 1.25;
+  margin: 0 0 0.3rem;
+}
+.pf-cta__text { color: var(--wall-muted); margin: 0; font-size: var(--text-sm); max-width: 52ch; }
+.pf-cta__actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; flex: none; }
+.pf-cta__ghost {
+  color: var(--wall-text);
+  background: transparent;
+  border: 1px solid rgba(244, 237, 224, 0.4);
+}
+.pf-cta__ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .portfolio .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+  .portfolio .g-item { --fw: 8px; --mat: 4px; }
+  .portfolio .g-item__cat::before { content: 'No. ' counter(art, decimal-leading-zero) ' · '; }
+}
+
+@media (max-width: 768px) {
+  .portfolio .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 14px; }
+  .portfolio .g-item { --fw: 6px; --mat: 3px; padding: var(--pad); }
+  .portfolio .g-item::after { inset: var(--pad); }
+  .portfolio .g-item__cap {
+    left: calc(var(--pad) + 6px);
+    right: calc(var(--pad) + 6px);
+    bottom: calc(var(--pad) + 6px);
+    max-width: none;
+    padding: 0.35rem 0.55rem 0.4rem;
+    border-radius: 5px;
+  }
+  .portfolio .g-item:not(.g-item--feature) .g-item__cat { display: none; }
+  .portfolio .g-item__title { font-size: 0.78rem; }
+  .portfolio .g-item--feature .g-item__title { font-size: 0.98rem; }
+  .pf-cta { flex-direction: column; align-items: stretch; text-align: center; }
+  .pf-cta__text { margin: 0 auto; }
+  .pf-cta__actions { justify-content: center; }
+  .pf-cta__actions .btn { flex: 1 1 200px; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  /* hint that the filter bar scrolls sideways */
+  .portfolio .portfolio__filters {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent);
+  }
+  .portfolio .portfolio__filters.is-end { -webkit-mask-image: none; mask-image: none; }
+}
+
+@media (max-width: 380px) {
+  .portfolio .gallery-grid { grid-auto-rows: 128px; gap: 10px; }
+  .portfolio .filter-btn { padding: 0.5rem 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .g-item { transition: box-shadow 0.2s ease; transform: none; translate: none; }
+  .portfolio .g-item::before { display: none; }
+  .gallery-grid.js-reveal .g-item:not(.is-in) { opacity: 1; translate: none; filter: none; }
+  .portfolio .portfolio__filters::before { transition: none; }
+}
