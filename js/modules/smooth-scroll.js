@@ -24,11 +24,13 @@ export function initSmoothScroll() {
   let settleTimer = null;
 
   function targetY(el) {
+    // Home / hero always means the very top of the page (shows the seasonal banner too)
+    if (el.id === 'hero' || el.id === 'home' || el === document.body) return 0;
     const navH = navEl ? navEl.offsetHeight : 72;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const isSection = el.matches('section, .section');
     const pad = isSection ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0;
-    const breathing = isSection ? Math.min(32, pad) : 16;
+    const breathing = isSection ? Math.min(window.innerHeight < 920 ? 18 : 32, pad) : 16;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     return Math.max(0, Math.min(max, Math.round(top + pad - breathing - navH)));
   }
@@ -95,9 +97,8 @@ export function initSmoothScroll() {
 
     nav.classList.toggle('nav--solid', scrollY > 100);
 
-    if (menuOpen || autoScrolling) nav.classList.remove('nav--hidden');
-    else if (scrollY > lastScrollY + 10 && scrollY > 400) nav.classList.add('nav--hidden');
-    else if (scrollY < lastScrollY - 5) nav.classList.remove('nav--hidden');
+    // The nav stays visible at all times (owner request) — never auto-hide.
+    nav.classList.remove('nav--hidden');
 
     lastScrollY = scrollY;
 
