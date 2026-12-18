@@ -1,0 +1,377 @@
+/* ============================================================
+   PHOTO SQUARE — "Our Work" spotlight showcase
+   A 3D cover-flow stage: the chosen piece stands centre under a
+   warm spotlight with a floor reflection; neighbours fan out to
+   the sides. Applies only once gallery.js adds .is-live — without
+   JS the framed grid from gallery-luxe.css stays in place.
+   ============================================================ */
+
+.showcase {
+  --slide-h: clamp(230px, min(32vw, 35vh), 460px);
+  --floor: clamp(34px, 4.5vh, 56px);
+  --dur: 5.2s;                /* time each piece stays centre stage */
+  position: relative;
+}
+
+/* ── Stage (full-bleed so the fan can spread past the container) ── */
+.showcase.is-live .showcase__stage {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: calc(var(--slide-h) + var(--floor) + 22px);
+  overflow: hidden;
+  perspective: 2400px;
+  perspective-origin: 50% 38%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* spotlight cone from above */
+.showcase.is-live .showcase__stage::before {
+  content: '';
+  position: absolute;
+  inset: -10% 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 78% at 50% -6%, rgba(255, 232, 175, 0.24), rgba(255, 224, 160, 0.07) 48%, transparent 72%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201, 168, 76, 0.10), transparent 70%);
+  z-index: 0;
+}
+/* polished floor: a soft gold pool and a hairline horizon */
+.showcase.is-live .showcase__stage::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: calc(var(--floor) + 8px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 70% at 50% 0%, rgba(240, 206, 120, 0.20), transparent 72%),
+    linear-gradient(90deg, transparent 8%, rgba(224, 200, 120, 0.35) 50%, transparent 92%) top / 100% 1px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent);
+  z-index: 0;
+}
+.showcase__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ── Slides (the framed .g-item pieces) ── */
+.showcase.is-live .gallery-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+.showcase.is-live .gallery-grid > .g-item {
+  position: absolute;
+  left: 50%;
+  bottom: var(--floor);
+  margin: 0;
+  grid-column: auto;
+  grid-row: auto;
+  display: flex;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 0.8, 0.2, 1),
+    width 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    height 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    filter 0.7s ease,
+    opacity 0.6s ease,
+    box-shadow 0.5s ease;
+  -webkit-box-reflect: below 2px linear-gradient(to bottom, transparent 58%, rgba(255, 255, 255, 0.2));
+}
+.showcase.is-live .g-item > picture,
+.showcase.is-live .g-item > img {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.showcase.is-live .g-item picture img,
+.showcase.is-live .g-item > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.showcase.is-live .g-item__cap,
+.showcase.is-live .g-item__zoom { display: none; }
+.showcase.is-live .g-item:not(.is-active) { cursor: pointer; }
+.showcase.is-live .g-item.is-active { cursor: zoom-in; }
+
+/* centre piece: lit, glowing, with one slow light sweep on arrival */
+.showcase.is-live .g-item.is-active {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 190, 0.22),
+    inset 0 2px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.45),
+    0 50px 70px -30px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(224, 200, 120, 0.3),
+    0 0 70px rgba(240, 206, 120, 0.22);
+}
+.showcase.is-live .g-item.is-active::before { animation: sc-sweep 1.6s 0.35s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+.showcase.is-live .g-item:hover::before { background-position: 130% 0; }
+@keyframes sc-sweep {
+  from { background-position: 130% 0; }
+  to   { background-position: -30% 0; }
+}
+/* filter change: the stage fades back in */
+.showcase.is-swap .gallery-grid { animation: sc-swap 0.7s cubic-bezier(0.22, 0.8, 0.2, 1); }
+@keyframes sc-swap {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* invisible ruler: JS measures --slide-h through it */
+.showcase__probe { position: absolute; width: 0; height: var(--slide-h); visibility: hidden; pointer-events: none; }
+
+/* ── Arrows ── */
+.showcase__nav {
+  position: absolute;
+  top: calc((var(--slide-h) + 22px) / 2);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 200, 120, 0.45);
+  background: rgba(20, 15, 11, 0.55);
+  color: var(--gold-light, #e0c878);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.showcase__nav .ic { width: 22px; height: 22px; }
+.showcase__nav--prev { left: max(16px, calc(50% - 50vw + 3vw)); }
+.showcase__nav--next { right: max(16px, calc(50% - 50vw + 3vw)); }
+.showcase__nav:hover,
+.showcase__nav:focus-visible {
+  background: var(--gold, #c9a84c);
+  border-color: var(--gold, #c9a84c);
+  color: #1c1a18;
+  transform: scale(1.06);
+}
+.showcase__nav:focus-visible,
+.showcase__thumb:focus-visible,
+.showcase__play:focus-visible,
+.showcase.is-live .g-item:focus-visible {
+  outline: 2px solid var(--gold-light, #e0c878);
+  outline-offset: 4px;
+}
+
+/* ── Caption under the stage ── */
+.showcase__caption {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: clamp(0.5rem, 1.4vh, 1rem) auto 0;
+  text-align: center;
+}
+.showcase__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  font-size: var(--text-xs, 0.75rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light, #e0c878);
+}
+.showcase__count { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.showcase__cat::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin: 0 0.6rem 0.25em 0;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.6;
+}
+html[lang="bn"] .showcase__meta { letter-spacing: 0.04em; }
+.showcase__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.2rem, 0.95rem + 0.9vw, 1.7rem);
+  line-height: 1.25;
+  color: #f7f0e1;
+  text-wrap: balance;
+}
+.showcase__caption.is-in .showcase__meta,
+.showcase__caption.is-in .showcase__title {
+  animation: sc-cap 0.6s cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+.showcase__caption.is-in .showcase__title { animation-delay: 0.06s; }
+@keyframes sc-cap {
+  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+.showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.showcase__view {
+  border: 1px solid rgba(224, 200, 120, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4ede0;
+}
+.showcase__view:hover,
+.showcase__view:focus-visible {
+  background: rgba(224, 200, 120, 0.14);
+  border-color: var(--gold-light, #e0c878);
+  color: #fff;
+}
+.showcase__actions .btn { cursor: pointer; }
+.showcase__actions .btn .ic { width: 18px; height: 18px; }
+.showcase__play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 200, 120, 0.4);
+  background: transparent;
+  color: var(--gold-light, #e0c878);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.showcase__play:hover { background: rgba(224, 200, 120, 0.15); }
+.showcase__play .ic { width: 16px; height: 16px; }
+.showcase__play .ic--play,
+.showcase__play.is-paused .ic--pause { display: none; }
+.showcase__play.is-paused .ic--play { display: block; }
+
+/* progress line = the autoplay timer */
+.showcase__progress {
+  width: min(220px, 50%);
+  height: 2px;
+  margin: 0.75rem auto 0;
+  border-radius: 2px;
+  background: rgba(224, 200, 120, 0.16);
+  overflow: hidden;
+}
+.showcase__progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark, #a08030), var(--gold-light, #e0c878));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.showcase.is-playing .showcase__progress span { animation: sc-progress var(--dur) linear forwards; }
+.showcase.is-held .showcase__progress span { animation-play-state: paused; }
+@keyframes sc-progress { to { transform: scaleX(1); } }
+.showcase:not(.is-playing) .showcase__progress { visibility: hidden; }
+
+/* wide screens: title left, actions right — one compact row */
+@media (min-width: 1024px) {
+  .showcase__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    max-width: 1080px;
+    text-align: left;
+  }
+  .showcase__meta { grid-column: 1; grid-row: 1; justify-self: start; }
+  .showcase__title { grid-column: 1; grid-row: 2; margin: 0; }
+  .showcase__actions { grid-column: 2; grid-row: 1 / 3; flex-wrap: nowrap; }
+  .showcase__progress { grid-column: 1 / -1; width: 100%; margin-top: 0.7rem; }
+  .showcase__thumb { width: 62px; height: 44px; }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .showcase { --slide-h: clamp(210px, 31vh, 300px); --floor: 30px; }
+  .showcase__strip { display: none; }
+}
+
+/* ── Thumbnail strip ── */
+.showcase__strip {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(0.5rem, 1.4vh, 1rem) auto 0;
+  padding: 6px 4px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.showcase__strip::-webkit-scrollbar { display: none; }
+.showcase__strip.is-scroll {
+  justify-content: flex-start;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.showcase__thumb {
+  flex: none;
+  width: 68px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #2a211a;
+  cursor: pointer;
+  opacity: 0.45;
+  filter: saturate(0.6);
+  scroll-snap-align: center;
+  box-shadow: 0 0 0 1px rgba(224, 200, 120, 0.18);
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+.showcase__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.showcase__thumb:hover { opacity: 0.85; filter: none; }
+.showcase__thumb.is-active {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px var(--gold-light, #e0c878), 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* hint and "show all" belong to the plain grid */
+.portfolio:has(.showcase.is-live) .pf-hint,
+.portfolio:has(.showcase.is-live) .gallery-more { display: none; }
+
+/* the stage replaces the hint, so the filters sit closer to it */
+.portfolio:has(.showcase.is-live) .portfolio__filters { margin-bottom: clamp(0.5rem, 1.5vh, 1rem); }
+
+/* ── Phones / tablets ── */
+@media (max-width: 768px) {
+  .showcase {
+    --slide-h: clamp(230px, 86vw, 420px);
+    --floor: 40px;
+  }
+  .showcase__nav { width: 42px; height: 42px; margin-top: -21px; }
+  .showcase__nav .ic { width: 18px; height: 18px; }
+  .showcase__nav--prev { left: 8px; }
+  .showcase__nav--next { right: 8px; }
+  .showcase.is-live .gallery-grid > .g-item { --fw: 7px; --mat: 3px; }
+  .showcase__actions .btn { padding-inline: 1.1rem; }
+  .showcase__thumb { width: 56px; height: 42px; }
+}
+@media (max-width: 400px) {
+  .showcase__actions { gap: 0.5rem; }
+  .showcase__actions .btn { font-size: 0.85rem; padding-inline: 0.9rem; }
+}
+
+/* ── Reduced motion: no autoplay, no sweep, quick moves ── */
+@media (prefers-reduced-motion: reduce) {
+  .showcase.is-live .gallery-grid > .g-item { transition-duration: 0.01s; }
+  .showcase.is-live .g-item.is-active::before,
+  .showcase__caption.is-in .showcase__meta,
+  .showcase__caption.is-in .showcase__title,
+  .showcase.is-swap .gallery-grid { animation: none; }
+}

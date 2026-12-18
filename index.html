@@ -86,6 +86,7 @@
   <link rel="stylesheet" href="css/sections/showcase.css">
   <link rel="stylesheet" href="css/sections/warm.css">
   <link rel="stylesheet" href="css/sections/gallery-luxe.css">
+  <link rel="stylesheet" href="css/sections/spotlight.css">
   <link rel="stylesheet" href="css/sections/fit.css">
   <link rel="stylesheet" href="css/responsive.css">
 
@@ -497,7 +498,7 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Portfolio",
+        "name": "Our Work",
         "item": "https://photosquare.co.in/#portfolio"
       },
       {
@@ -764,6 +765,8 @@
     <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></g></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></symbol>
   </svg>
 
@@ -789,7 +792,7 @@
         <li><a href="#hero"         class="nav__link active" data-i18n="nav.home">Home</a></li>
         <li><a href="#frames"       class="nav__link"        data-i18n="nav.frames">Frames</a></li>
         <li><a href="#services"     class="nav__link"        data-i18n="nav.services">Services</a></li>
-        <li><a href="#portfolio"    class="nav__link"        data-i18n="nav.portfolio">Portfolio</a></li>
+        <li><a href="#portfolio"    class="nav__link"        data-i18n="nav.portfolio">Our Work</a></li>
         <li><a href="#videos"       class="nav__link"        data-i18n="nav.videos">Videos</a></li>
         <li><a href="#testimonials" class="nav__link"        data-i18n="nav.testimonials">Testimonials</a></li>
         <li><a href="#contact"      class="nav__link"        data-i18n="nav.contact">Contact</a></li>
@@ -812,7 +815,7 @@
     <a href="#frames"       class="mobile-menu__link" data-i18n="nav.frames">Frames</a>
     <a href="#create"       class="mobile-menu__link" data-i18n="nav.create">Design Yours</a>
     <a href="#services"     class="mobile-menu__link" data-i18n="nav.services">Services</a>
-    <a href="#portfolio"    class="mobile-menu__link" data-i18n="nav.portfolio">Portfolio</a>
+    <a href="#portfolio"    class="mobile-menu__link" data-i18n="nav.portfolio">Our Work</a>
     <a href="#videos"       class="mobile-menu__link" data-i18n="nav.videos">Videos</a>
     <a href="#testimonials" class="mobile-menu__link" data-i18n="nav.testimonials">Testimonials</a>
     <a href="#contact"      class="mobile-menu__link" data-i18n="nav.contact">Contact</a>
@@ -1145,13 +1148,14 @@
     <section id="portfolio" class="section portfolio">
       <div class="container">
         <header class="section-header" data-animate="fade-up">
-          <span class="section-header__overline label-text">Our Work</span>
-          <h2 class="section-header__title" data-i18n="portfolio.section_title">Our Portfolio</h2>
+          <span class="section-header__overline label-text" data-i18n="portfolio.overline">Made at Photo Square</span>
+          <h2 class="section-header__title" data-i18n="portfolio.section_title">Our Work</h2>
           <p class="section-header__subtitle" data-i18n="portfolio.section_subtitle">Real frames for real families — made with care in our Maynaguri studio</p>
         </header>
 
-        <div class="portfolio__filters" role="group" aria-label="Filter portfolio">
+        <div class="portfolio__filters" role="group" aria-label="Filter our work">
           <button class="filter-btn active" data-filter="all"     aria-pressed="true"><span data-i18n="portfolio.filter_all">All</span></button>
+          <button class="filter-btn"        data-filter="wedding" aria-pressed="false"><span data-i18n="portfolio.filter_wedding">Wedding</span></button>
           <button class="filter-btn"        data-filter="frames"  aria-pressed="false"><span data-i18n="portfolio.filter_frames">Frames</span></button>
           <button class="filter-btn"        data-filter="collage" aria-pressed="false"><span data-i18n="portfolio.filter_collage">Collages</span></button>
           <button class="filter-btn"        data-filter="gifts"   aria-pressed="false"><span data-i18n="portfolio.filter_gifts">Gifts</span></button>
@@ -1160,15 +1164,33 @@
 
         <p class="pf-hint"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg><span data-i18n="portfolio.hint">Tap any photo to see it big — and order it in one tap</span></p>
 
-        <div class="gallery-grid is-collapsed" id="galleryGrid" aria-live="polite">
-            <a data-slug="wedding-couple-photo-frame-12x18-maynaguri" class="g-item g-item--feature g-item--gold" href="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" data-category="frames" data-title="12″×18″ Wedding Portrait Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20Wedding%20Portrait%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+        <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Our work">
+          <div class="showcase__stage">
+            <canvas class="showcase__dust" aria-hidden="true"></canvas>
+        <div class="gallery-grid is-collapsed" id="galleryGrid">
+            <a data-slug="bengali-wedding-portrait-names-date-design" class="g-item g-item--land g-item--gold g-item--new" href="assets/images/portfolio/wedding/bengali-wedding-portrait-names-date-design-1600.webp" data-category="wedding frames" data-title="Bengali Wedding Portrait — Names &amp; Date Design" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Bengali%20Wedding%20Portrait%20%E2%80%94%20Names%20%26%20Date%20Design.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <picture><source type="image/webp" srcset="assets/images/portfolio/wedding/bengali-wedding-portrait-names-date-design-800.webp 800w, assets/images/portfolio/wedding/bengali-wedding-portrait-names-date-design-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 50vw"><img src="assets/images/portfolio/wedding/bengali-wedding-portrait-names-date-design.jpg" alt="Bengali bride and groom in topor and mukut among yellow mustard flowers, finished with a gold Wedding title, the couple’s names and wedding date — designed at Photo Square, Maynaguri" width="1066" height="1600" loading="lazy" decoding="async"></picture>
+              <span class="g-item__cap"><span class="g-item__cat">Wedding Design</span><span class="g-item__title">Bengali Wedding Portrait — Names &amp; Date Design</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="wedding-album-page-design-couple-names" class="g-item g-item--land g-item--walnut g-item--new" href="assets/images/portfolio/wedding/wedding-album-page-design-couple-names-1600.webp" data-category="wedding collage" data-title="Wedding Album Page with Couple Names" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Wedding%20Album%20Page%20with%20Couple%20Names.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <picture><source type="image/webp" srcset="assets/images/portfolio/wedding/wedding-album-page-design-couple-names-800.webp 800w, assets/images/portfolio/wedding/wedding-album-page-design-couple-names-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 50vw"><img src="assets/images/portfolio/wedding/wedding-album-page-design-couple-names.jpg" alt="Wedding album page design with the couple’s names in large letters, wedding date, a bridal portrait and a couple photo — Photo Square, Maynaguri" width="1600" height="1066" loading="lazy" decoding="async"></picture>
+              <span class="g-item__cap"><span class="g-item__cat">Wedding Album</span><span class="g-item__title">Wedding Album Page with Couple Names</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="wedding-couple-photo-frame-12x18-maynaguri" class="g-item g-item--feature g-item--gold" href="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" data-category="frames wedding" data-title="12″×18″ Wedding Portrait Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20Wedding%20Portrait%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <picture><source type="image/webp" srcset="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri-800.webp 800w, assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw"><img src="assets/images/portfolio/frames/wedding-couple-photo-frame-12x18-maynaguri.jpg" alt="12 x 18 inch wedding reception photo frame with dark wood moulding, ivory mount and gold inner border — made by Photo Square, Maynaguri" width="1600" height="1066" loading="lazy" decoding="async"></picture>
               <span class="g-item__cap"><span class="g-item__cat">Wedding Frame</span><span class="g-item__title">12″×18″ Wedding Portrait Frame</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
-            <a data-slug="shubho-bibaho-wedding-collage-frame-12x18" class="g-item g-item--feature g-item--silver" href="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" data-category="collage" data-title="12″×18″ শুভ বিবাহ Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20%E0%A6%B6%E0%A7%81%E0%A6%AD%20%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+            <a data-slug="shubho-bibaho-wedding-collage-frame-12x18" class="g-item g-item--feature g-item--silver" href="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" data-category="collage wedding" data-title="12″×18″ শুভ বিবাহ Collage Frame" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%2012%E2%80%B3%C3%9718%E2%80%B3%20%E0%A6%B6%E0%A7%81%E0%A6%AD%20%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%20Collage%20Frame.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
               <picture><source type="image/webp" srcset="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18-800.webp 800w, assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw"><img src="assets/images/portfolio/frames/shubho-bibaho-wedding-collage-frame-12x18.jpg" alt="12 x 18 inch Bengali wedding collage frame with শুভ বিবাহ title, wedding date and five couple photos in a silver frame — Photo Square, Maynaguri" width="1600" height="1066" loading="lazy" decoding="async"></picture>
               <span class="g-item__cap"><span class="g-item__cat">Wedding Collage</span><span class="g-item__title">12″×18″ শুভ বিবাহ Collage Frame</span></span>
+              <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
+            </a>
+            <a data-slug="personalised-wedding-date-calendar" class="g-item g-item--land g-item--silver g-item--new" href="assets/images/portfolio/wedding/personalised-wedding-date-calendar-1600.webp" data-category="wedding gifts" data-title="Personalised Wedding-Date Calendar" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Personalised%20Wedding-Date%20Calendar.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
+              <picture><source type="image/webp" srcset="assets/images/portfolio/wedding/personalised-wedding-date-calendar-800.webp 800w, assets/images/portfolio/wedding/personalised-wedding-date-calendar-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 50vw"><img src="assets/images/portfolio/wedding/personalised-wedding-date-calendar.jpg" alt="Personalised wall calendar with the wedding date circled in a red heart, Happy Wedding script and the couple’s photo — made at Photo Square, Maynaguri" width="1600" height="730" loading="lazy" decoding="async"></picture>
+              <span class="g-item__cap"><span class="g-item__cat">Wedding Gift</span><span class="g-item__title">Personalised Wedding-Date Calendar</span></span>
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
             <a data-slug="family-photo-wall-collage-frames" class="g-item g-item--tall g-item--gold" href="assets/shop_photo/WhatsApp%20Image%202026-03-09%20at%2012.23.45%20PM%20%281%29.jpeg" data-category="collage" data-title="Family Photo Wall — Frame Set" data-order="Hi%20Photo%20Square%21%20I%20liked%20this%20on%20your%20website%3A%20Family%20Photo%20Wall%20%E2%80%94%20Frame%20Set.%20Please%20share%20details%20and%20price.%20My%20city%20%2F%20PIN%20code%3A%20">
@@ -1237,6 +1259,21 @@
               <span class="g-item__zoom" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span>
             </a>
         </div>
+            <button type="button" class="showcase__nav showcase__nav--prev" aria-label="Previous design" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"/></svg></button>
+            <button type="button" class="showcase__nav showcase__nav--next" aria-label="Next design" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="showcase__caption" hidden>
+            <p class="showcase__meta"><span class="showcase__count"></span><span class="showcase__cat"></span></p>
+            <p class="showcase__title" aria-live="polite"></p>
+            <div class="showcase__actions">
+              <button type="button" class="btn showcase__view btn--icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg><span data-i18n="portfolio.view">See it full size</span></button>
+              <a class="btn btn--gold btn--icon showcase__order" href="https://wa.me/919832008268" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span data-i18n="portfolio.order_like">Order one like this</span></a>
+              <button type="button" class="showcase__play" aria-label="Pause slideshow" data-no-i18n><svg class="ic ic--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><svg class="ic ic--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="showcase__progress" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="showcase__strip" hidden></div>
+        </div>
         <div class="gallery-more">
           <button class="btn btn--outline-blue gallery-more__btn" id="galleryMore" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span data-i18n="portfolio.show_more">Show all photos</span> <span class="gallery-more__count"></span></button>
         </div>
@@ -1246,7 +1283,7 @@
             <p class="pf-cta__text" data-i18n="portfolio.cta_text">Send us your photo on WhatsApp — we frame it with your names and date, and can courier it across India.</p>
           </div>
           <div class="pf-cta__actions">
-            <a class="btn btn--gold btn--icon" href="https://wa.me/919832008268?text=Hi%20Photo%20Square%21%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20a%20frame%20like%20this.%20My%20city%20%2F%20PIN%20code%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span data-i18n="portfolio.cta_wa">Order a frame like this</span></a>
+            <a class="btn btn--gold btn--icon" href="https://wa.me/919832008268?text=Hi%20Photo%20Square%21%20I%20saw%20your%20work%20and%20I%27d%20love%20a%20frame%20like%20this.%20My%20city%20%2F%20PIN%20code%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span data-i18n="portfolio.cta_wa">Order a frame like this</span></a>
             <a class="btn pf-cta__ghost btn--icon" href="#create"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg><span data-i18n="portfolio.cta_design">Design yours</span></a>
           </div>
         </div>
@@ -1779,7 +1816,7 @@
           <ul class="footer__links" role="list">
             <li><a href="#hero" data-i18n="nav.home">Home</a></li>
             <li><a href="#services" data-i18n="nav.services">Services</a></li>
-            <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="#portfolio" data-i18n="nav.portfolio">Our Work</a></li>
             <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
             <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>

@@ -2,7 +2,7 @@
   "nav": {
     "home": "হোম",
     "services": "সেবা",
-    "portfolio": "পোর্টফোলিও",
+    "portfolio": "আমাদের কাজ",
     "videos": "ভিডিও",
     "testimonials": "গ্রাহকের মতামত",
     "contact": "যোগাযোগ",
@@ -66,7 +66,7 @@
     }
   },
   "portfolio": {
-    "section_title": "আমাদের পোর্টফোলিও",
+    "section_title": "আমাদের কাজের নমুনা",
     "section_subtitle": "আসল পরিবারের আসল ফ্রেম — ময়নাগুড়ির স্টুডিওতে যত্ন করে বানানো",
     "filter_all": "সব",
     "filter_printing": "প্রিন্টিং",
@@ -83,7 +83,11 @@
     "cta_title": "এই দেওয়ালে এবার আপনার স্মৃতি",
     "cta_text": "হোয়াটসঅ্যাপে আপনার ছবি পাঠান — নাম ও তারিখ দিয়ে ফ্রেম বানিয়ে দেব, ভারতের অন্য জায়গাতেও কুরিয়ারে পাঠাতে পারি।",
     "cta_wa": "এরকম একটা ফ্রেম অর্ডার করুন",
-    "cta_design": "নিজের ডিজাইন করুন"
+    "cta_design": "নিজের ডিজাইন করুন",
+    "overline": "ফটো স্কয়ারে তৈরি",
+    "filter_wedding": "বিয়ে",
+    "view": "বড় করে দেখুন",
+    "order_like": "এমন একটা অর্ডার করুন"
   },
   "video_showcase": {
     "section_title": "ভিডিও শোকেস",
@@ -497,6 +501,18 @@
     "Christmas photo gifts — mugs, frames, calendars!": "বড়দিনের ছবির উপহার — মগ, ফ্রেম, ক্যালেন্ডার!",
     "Christmas & New Year offer": "বড়দিন ও নববর্ষ-র অফার",
     "🎄 Christmas & New Year Special": "🎄 বড়দিন ও নববর্ষ স্পেশাল",
-    "5.0": "৫.০"
+    "5.0": "৫.০",
+    "Wedding Design": "বিয়ের ডিজাইন",
+    "Bengali Wedding Portrait — Names & Date Design": "বাঙালি বিয়ের পোর্ট্রেট — নাম ও তারিখসহ ডিজাইন",
+    "Wedding Album": "বিয়ের অ্যালবাম",
+    "Wedding Album Page with Couple Names": "বর-কনের নামসহ বিয়ের অ্যালবামের পাতা",
+    "Wedding Gift": "বিয়ের উপহার",
+    "Personalised Wedding-Date Calendar": "বিয়ের তারিখ দেওয়া নিজস্ব ক্যালেন্ডার",
+    "Filter our work": "আমাদের কাজ বাছাই করুন",
+    "Our work": "আমাদের কাজ",
+    "Previous design": "আগের ডিজাইন",
+    "Next design": "পরের ডিজাইন",
+    "Pause slideshow": "স্লাইডশো থামান",
+    "Play slideshow": "স্লাইডশো চালান"
   }
 }

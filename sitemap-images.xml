@@ -5,6 +5,27 @@
   <!-- Homepage with all shop photos -->
   <url>
     <loc>https://photosquare.co.in/</loc>
+
+    <image:image>
+      <image:loc>https://photosquare.co.in/assets/images/portfolio/wedding/bengali-wedding-portrait-names-date-design.jpg</image:loc>
+      <image:title>Bengali Wedding Portrait with Names &amp; Date — Photo Square</image:title>
+      <image:caption>Bengali bride and groom in topor and mukut, finished with a gold Wedding title, the couple’s names and wedding date. Designed at Photo Square, Old Market, Maynaguri.</image:caption>
+      <image:geo_location>Maynaguri, West Bengal, India</image:geo_location>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://photosquare.co.in/assets/images/portfolio/wedding/wedding-album-page-design-couple-names.jpg</image:loc>
+      <image:title>Wedding Album Page Design with Couple Names — Photo Square</image:title>
+      <image:caption>Wedding album page with the couple’s names, wedding date, bridal portrait and couple photo. Designed at Photo Square, Maynaguri; courier across India.</image:caption>
+      <image:geo_location>Maynaguri, West Bengal, India</image:geo_location>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://photosquare.co.in/assets/images/portfolio/wedding/personalised-wedding-date-calendar.jpg</image:loc>
+      <image:title>Personalised Wedding-Date Calendar — Photo Square</image:title>
+      <image:caption>Wall calendar with the wedding date circled in a heart, Happy Wedding script and the couple’s photo — a personalised wedding gift from Photo Square, Maynaguri.</image:caption>
+      <image:geo_location>Maynaguri, West Bengal, India</image:geo_location>
+    </image:image>
     <lastmod>2026-12-17</lastmod>
 
     <image:image>
