@@ -27,14 +27,14 @@ const OCCASION_LABEL = {
   griha: ['Housewarming', 'গৃহপ্রবেশ'], love: ['Just because', 'ভালোবেসে'],
 };
 const RECIPIENT = {
-  parents:      { en: 'Maa & Baba',         bn: 'মা-বাবা',      names: 'Maa & Baba' },
-  partner:      { en: 'my love',            bn: 'প্রিয় মানুষ',   names: 'Riya & Arjun' },
-  baby:         { en: 'our little one',     bn: 'ছোট্ট সোনা',    names: 'Baby Tutun' },
-  grandparents: { en: 'Dadu & Thakuma',     bn: 'দাদু-ঠাকুমা',   names: 'Dadu & Thakuma' },
-  sibling:      { en: 'my sibling',         bn: 'ভাই-বোন',      names: 'Didi & Bhai' },
-  friend:       { en: 'my friend',          bn: 'বন্ধু',         names: 'Best Friends' },
-  family:       { en: 'our family',         bn: 'পরিবার',       names: 'The Roy Family' },
-  memory:       { en: 'a loved one',        bn: 'প্রিয়জন',       names: 'Loving memory' },
+  parents:      { en: 'Maa & Baba',         bn: 'মা-বাবা',      names: 'Maa & Baba', namesBn: 'মা ও বাবা' },
+  partner:      { en: 'my love',            bn: 'প্রিয় মানুষ',   names: 'Riya & Arjun', namesBn: 'রিয়া ও অর্জুন' },
+  baby:         { en: 'our little one',     bn: 'ছোট্ট সোনা',    names: 'Baby Tutun', namesBn: 'ছোট্ট টুটুন' },
+  grandparents: { en: 'Dadu & Thakuma',     bn: 'দাদু-ঠাকুমা',   names: 'Dadu & Thakuma', namesBn: 'দাদু ও ঠাকুমা' },
+  sibling:      { en: 'my sibling',         bn: 'ভাই-বোন',      names: 'Didi & Bhai', namesBn: 'দিদি ও ভাই' },
+  friend:       { en: 'my friend',          bn: 'বন্ধু',         names: 'Best Friends', namesBn: 'প্রিয় বন্ধুরা' },
+  family:       { en: 'our family',         bn: 'পরিবার',       names: 'The Roy Family', namesBn: 'রায় পরিবার' },
+  memory:       { en: 'a loved one',        bn: 'প্রিয়জন',       names: 'Loving memory', namesBn: 'চিরস্মরণীয়' },
 };
 const FEELING = {
   parents:      { en: "Imagine Maa & Baba's smile when they see this.",          bn: 'ভাবুন তো, মা-বাবা এটা দেখে কতটা খুশি হবেন।' },
@@ -128,7 +128,7 @@ export function initFrameBuilder() {
     mock.classList.toggle('mock--memory', s.recipient === 'memory');
 
     elTitle.textContent = title[tl];
-    elNames.textContent = s.names || r.names;
+    elNames.textContent = s.names || (tl === 'bn' ? r.namesBn : r.names);
     elNames.classList.toggle('is-placeholder', !s.names);
     elDate.textContent = fmtDate(s.date);
     elLine.textContent = s.line || suggestLine(s.recipient, s.occasion, tl);

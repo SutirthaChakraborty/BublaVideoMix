@@ -172,3 +172,30 @@
 .contact__success-icon .ic { width: 48px; height: 48px; }
 .video-modal__close .ic { width: 22px; height: 22px; }
 .footer span[aria-hidden="true"] > .ic { width: 1em; height: 1em; vertical-align: -0.12em; color: var(--gold); }
+
+/* ── Bengali mode helpers ── */
+.bn-only { display: none; }
+html[lang="bn"] .bn-only { display: block; }
+/* The two Bengali FAQ entries repeat FAQ 1 and 6; once the English list is
+   translated they would appear twice, so show them only in English mode. */
+html[lang="bn"] .faq__item--bn-dup { display: none; }
+.testimonials__xnote {
+  margin: var(--space-sm, .75rem) auto 0;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-muted, #7a7368);
+  font-style: italic;
+}
+/* Chips that carry a Bengali twin ("Wedding বিয়ে"): in Bengali mode the
+   label itself is Bengali, so hide the twin to avoid "বিয়ে বিয়ে". */
+html[lang="bn"] .chip > span[lang="bn"],
+html[lang="bn"] .pick small[lang="bn"] { display: none; }
+/* Text that lives in CSS content */
+html[lang="bn"] .gift-card--highlight::before { content: '⭐ বিশেষ'; }
+html[lang="bn"] .portfolio .g-item__cat::before { content: 'নং ' counter(art, bengali) '  ·  '; }
+@media (max-width: 1024px) {
+  html[lang="bn"] .portfolio .g-item__cat::before { content: 'নং ' counter(art, bengali) ' · '; }
+}
+/* Wide tracking splits Bengali letter clusters ("আ মা দে র"); keep it tight */
+html[lang="bn"] .portfolio .section-header__overline,
+html[lang="bn"] .portfolio .g-item__cat { letter-spacing: 0.02em; }
